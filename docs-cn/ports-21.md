@@ -21,17 +21,7 @@
 
 工作流标识 `ClownScheduler`　·　菜单 `RES4LYF/schedulers`
 
-```mermaid
-flowchart LR
-    N["ClownScheduler"]
-    A["pad_start_value · FLOAT<br/>start_value · FLOAT<br/>end_value · FLOAT<br/>pad_end_value · FLOAT<br/>另有 5 项"] -->|必填| N
-    B["model · MODEL"] -->|可选| N
-    N -->|输出| Z["sigmas · SIGMAS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownScheduler · 接线图](art/node-201.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -53,15 +43,7 @@ flowchart LR
 
 工作流标识 `Constant Scheduler`　·　菜单 `RES4LYF/schedulers`
 
-```mermaid
-flowchart LR
-    N["Constant Scheduler"]
-    A["steps · INT<br/>value_start · FLOAT<br/>value_end · FLOAT<br/>cutoff_percent · FLOAT"] -->|必填| N
-    N -->|输出| Z["sigmas · SIGMAS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Constant Scheduler · 接线图](art/node-202.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -77,15 +59,7 @@ flowchart LR
 
 工作流标识 `Linear Quadratic Advanced`　·　菜单 `RES4LYF/schedulers`
 
-```mermaid
-flowchart LR
-    N["Linear Quadratic Advanced"]
-    A["model · MODEL<br/>steps · INT<br/>denoise · FLOAT<br/>inflection_percent · FLOAT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["sigmas · SIGMAS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Linear Quadratic Advanced · 接线图](art/node-203.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -102,17 +76,7 @@ flowchart LR
 
 工作流标识 `Sigmas Iteration Karras`　·　菜单 `RES4LYF/schedulers`
 
-```mermaid
-flowchart LR
-    N["Sigmas Iteration Karras"]
-    A["steps_up · INT<br/>steps_down · INT<br/>rho_up · FLOAT<br/>rho_down · FLOAT<br/>另有 3 项"] -->|必填| N
-    B["momentums · SIGMAS<br/>sigmas · SIGMAS"] -->|可选| N
-    N -->|输出| Z["momentums · SIGMAS<br/>sigmas · SIGMAS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Sigmas Iteration Karras · 接线图](art/node-204.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -134,17 +98,7 @@ flowchart LR
 
 工作流标识 `Sigmas Iteration Polyexp`　·　菜单 `RES4LYF/schedulers`
 
-```mermaid
-flowchart LR
-    N["Sigmas Iteration Polyexp"]
-    A["steps_up · INT<br/>steps_down · INT<br/>rho_up · FLOAT<br/>rho_down · FLOAT<br/>另有 3 项"] -->|必填| N
-    B["momentums · SIGMAS<br/>sigmas · SIGMAS"] -->|可选| N
-    N -->|输出| Z["momentums · SIGMAS<br/>sigmas · SIGMAS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Sigmas Iteration Polyexp · 接线图](art/node-205.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -166,15 +120,7 @@ flowchart LR
 
 工作流标识 `Tan Scheduler`　·　菜单 `RES4LYF/schedulers`
 
-```mermaid
-flowchart LR
-    N["Tan Scheduler"]
-    A["steps · INT<br/>offset · FLOAT<br/>slope · FLOAT<br/>start · FLOAT<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["SIGMAS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Tan Scheduler · 接线图](art/node-206.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -193,15 +139,7 @@ flowchart LR
 
 工作流标识 `Tan Scheduler 2`　·　菜单 `RES4LYF/schedulers`
 
-```mermaid
-flowchart LR
-    N["Tan Scheduler 2"]
-    A["steps · INT<br/>midpoint · INT<br/>pivot_1 · INT<br/>pivot_2 · INT<br/>另有 6 项"] -->|必填| N
-    N -->|输出| Z["sigmas · SIGMAS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Tan Scheduler 2 · 接线图](art/node-207.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -223,15 +161,7 @@ flowchart LR
 
 工作流标识 `Tan Scheduler 2 Simple`　·　菜单 `RES4LYF/schedulers`
 
-```mermaid
-flowchart LR
-    N["Tan Scheduler 2 Simple"]
-    A["steps · INT<br/>pivot_1 · FLOAT<br/>pivot_2 · FLOAT<br/>slope_1 · FLOAT<br/>另有 5 项"] -->|必填| N
-    N -->|输出| Z["sigmas · SIGMAS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Tan Scheduler 2 Simple · 接线图](art/node-208.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -252,15 +182,7 @@ flowchart LR
 
 工作流标识 `Sigmas Abs`　·　菜单 `RES4LYF/sigmas`
 
-```mermaid
-flowchart LR
-    N["Sigmas Abs"]
-    A["sigmas · SIGMAS"] -->|必填| N
-    N -->|输出| Z["SIGMAS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Sigmas Abs · 接线图](art/node-209.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -273,15 +195,7 @@ flowchart LR
 
 工作流标识 `Sigmas AdaptiveNoiseFloor`　·　菜单 `RES4LYF/sigmas`
 
-```mermaid
-flowchart LR
-    N["Sigmas AdaptiveNoiseFloor"]
-    A["sigmas · SIGMAS<br/>min_noise_level · FLOAT<br/>adaptation_factor · FLOAT<br/>window_size · INT"] -->|必填| N
-    N -->|输出| Z["SIGMAS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Sigmas AdaptiveNoiseFloor · 接线图](art/node-210.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

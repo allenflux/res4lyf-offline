@@ -21,17 +21,7 @@
 
 工作流标识 `Frames Concat Masks`　·　菜单 `RES4LYF/masks`
 
-```mermaid
-flowchart LR
-    N["Frames Concat Masks"]
-    A["frames_0 · MASK<br/>frames_1 · MASK"] -->|必填| N
-    B["frames_2 · MASK<br/>frames_3 · MASK<br/>frames_4 · MASK<br/>frames_5 · MASK<br/>另有 4 项"] -->|可选| N
-    N -->|输出| Z["temporal_mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Frames Concat Masks · 接线图](art/node-091.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -53,15 +43,7 @@ flowchart LR
 
 工作流标识 `Frames Latent ReverseOrder`　·　菜单 `RES4LYF/masks`
 
-```mermaid
-flowchart LR
-    N["Frames Latent ReverseOrder"]
-    A["frames · LATENT"] -->|必填| N
-    N -->|输出| Z["frames_reversed · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Frames Latent ReverseOrder · 接线图](art/node-092.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -74,15 +56,7 @@ flowchart LR
 
 工作流标识 `Frames Masks Uninterpolate`　·　菜单 `RES4LYF/masks`
 
-```mermaid
-flowchart LR
-    N["Frames Masks Uninterpolate"]
-    A["raw_temporal_mask · MASK<br/>frame_chunk_size · INT"] -->|必填| N
-    N -->|输出| Z["temporal_mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Frames Masks Uninterpolate · 接线图](art/node-093.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -96,15 +70,7 @@ flowchart LR
 
 工作流标识 `Frames Masks ZeroOut`　·　菜单 `RES4LYF/masks`
 
-```mermaid
-flowchart LR
-    N["Frames Masks ZeroOut"]
-    A["temporal_mask · MASK<br/>zero_out_frame · INT"] -->|必填| N
-    N -->|输出| Z["temporal_mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Frames Masks ZeroOut · 接线图](art/node-094.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -118,15 +84,7 @@ flowchart LR
 
 工作流标识 `MaskEdge`　·　菜单 `RES4LYF/masks`
 
-```mermaid
-flowchart LR
-    N["MaskEdge"]
-    A["dilation · INT<br/>mode · COMBO<br/>internal · FLOAT<br/>external · FLOAT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["edge_mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MaskEdge · 接线图](art/node-095.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -143,15 +101,7 @@ flowchart LR
 
 工作流标识 `MaskFloatToBoolean`　·　菜单 `RES4LYF/masks`
 
-```mermaid
-flowchart LR
-    N["MaskFloatToBoolean"]
-    A["mask · MASK"] -->|必填| N
-    N -->|输出| Z["binary_mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MaskFloatToBoolean · 接线图](art/node-096.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -164,15 +114,7 @@ flowchart LR
 
 工作流标识 `Masks Unpack 16`　·　菜单 `RES4LYF/masks`
 
-```mermaid
-flowchart LR
-    N["Masks Unpack 16"]
-    A["masks · MASK"] -->|必填| N
-    N -->|输出| Z["masks · MASK<br/>masks · MASK<br/>masks · MASK<br/>masks · MASK<br/>另有 12 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Masks Unpack 16 · 接线图](art/node-097.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -200,15 +142,7 @@ flowchart LR
 
 工作流标识 `Masks Unpack 4`　·　菜单 `RES4LYF/masks`
 
-```mermaid
-flowchart LR
-    N["Masks Unpack 4"]
-    A["masks · MASK"] -->|必填| N
-    N -->|输出| Z["masks · MASK<br/>masks · MASK<br/>masks · MASK<br/>masks · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Masks Unpack 4 · 接线图](art/node-098.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -224,15 +158,7 @@ flowchart LR
 
 工作流标识 `Masks Unpack 8`　·　菜单 `RES4LYF/masks`
 
-```mermaid
-flowchart LR
-    N["Masks Unpack 8"]
-    A["masks · MASK"] -->|必填| N
-    N -->|输出| Z["masks · MASK<br/>masks · MASK<br/>masks · MASK<br/>masks · MASK<br/>另有 4 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Masks Unpack 8 · 接线图](art/node-099.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -252,15 +178,7 @@ flowchart LR
 
 工作流标识 `MaskToggle`　·　菜单 `RES4LYF/masks`
 
-```mermaid
-flowchart LR
-    N["MaskToggle"]
-    A["enable · BOOLEAN<br/>mask · MASK"] -->|必填| N
-    N -->|输出| Z["mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MaskToggle · 接线图](art/node-100.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

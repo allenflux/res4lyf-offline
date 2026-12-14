@@ -21,15 +21,7 @@
 
 工作流标识 `Frames Concat`　·　菜单 `RES4LYF/images`
 
-```mermaid
-flowchart LR
-    N["Frames Concat"]
-    A["frames_0 · IMAGE<br/>frames_1 · IMAGE"] -->|必填| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Frames Concat · 接线图](art/node-021.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -43,15 +35,7 @@ flowchart LR
 
 工作流标识 `Frames Slice`　·　菜单 `RES4LYF/images`
 
-```mermaid
-flowchart LR
-    N["Frames Slice"]
-    A["frames · IMAGE<br/>start · INT<br/>stop · INT"] -->|必填| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Frames Slice · 接线图](art/node-022.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -66,15 +50,7 @@ flowchart LR
 
 工作流标识 `Frequency Separation Hard Light`　·　菜单 `RES4LYF/images`
 
-```mermaid
-flowchart LR
-    N["Frequency Separation Hard Light"]
-    B["high_pass · IMAGE<br/>original · IMAGE<br/>low_pass · IMAGE"] -->|可选| N
-    N -->|输出| Z["high_pass · IMAGE<br/>original · IMAGE<br/>low_pass · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Frequency Separation Hard Light · 接线图](art/node-023.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -91,15 +67,7 @@ flowchart LR
 
 工作流标识 `Frequency Separation Hard Light LAB`　·　菜单 `RES4LYF/images`
 
-```mermaid
-flowchart LR
-    N["Frequency Separation Hard Light LAB"]
-    B["high_pass · IMAGE<br/>original · IMAGE<br/>low_pass · IMAGE"] -->|可选| N
-    N -->|输出| Z["high_pass · IMAGE<br/>original · IMAGE<br/>low_pass · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Frequency Separation Hard Light LAB · 接线图](art/node-024.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -116,15 +84,7 @@ flowchart LR
 
 工作流标识 `Frequency Separation Linear Light`　·　菜单 `RES4LYF/images`
 
-```mermaid
-flowchart LR
-    N["Frequency Separation Linear Light"]
-    B["high_pass · IMAGE<br/>original · IMAGE<br/>low_pass · IMAGE"] -->|可选| N
-    N -->|输出| Z["high_pass · IMAGE<br/>original · IMAGE<br/>low_pass · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Frequency Separation Linear Light · 接线图](art/node-025.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -141,15 +101,7 @@ flowchart LR
 
 工作流标识 `Image Channels LAB`　·　菜单 `RES4LYF/images`
 
-```mermaid
-flowchart LR
-    N["Image Channels LAB"]
-    B["RGB · IMAGE<br/>L · IMAGE<br/>A · IMAGE<br/>B · IMAGE"] -->|可选| N
-    N -->|输出| Z["RGB · IMAGE<br/>L · IMAGE<br/>A · IMAGE<br/>B · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Channels LAB · 接线图](art/node-026.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -168,15 +120,7 @@ flowchart LR
 
 工作流标识 `Image Crop Location Exact`　·　菜单 `RES4LYF/images`
 
-```mermaid
-flowchart LR
-    N["Image Crop Location Exact"]
-    A["image · IMAGE<br/>x · INT<br/>y · INT<br/>width · INT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["image · IMAGE<br/>crop_data · CROP_DATA"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Crop Location Exact · 接线图](art/node-027.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -195,15 +139,7 @@ flowchart LR
 
 工作流标识 `Image Gaussian Blur`　·　菜单 `RES4LYF/images`
 
-```mermaid
-flowchart LR
-    N["Image Gaussian Blur"]
-    A["images · IMAGE<br/>size · INT"] -->|必填| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Gaussian Blur · 接线图](art/node-028.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -217,15 +153,7 @@ flowchart LR
 
 工作流标识 `Image Get Color Swatches`　·　菜单 `RES4LYF/images`
 
-```mermaid
-flowchart LR
-    N["Image Get Color Swatches"]
-    A["image_color_swatches · IMAGE"] -->|必填| N
-    N -->|输出| Z["color_swatches · COLOR_SWATCHES"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Get Color Swatches · 接线图](art/node-029.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -238,15 +166,7 @@ flowchart LR
 
 工作流标识 `Image Grain Add`　·　菜单 `RES4LYF/images`
 
-```mermaid
-flowchart LR
-    N["Image Grain Add"]
-    A["image · IMAGE<br/>weight · FLOAT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Grain Add · 接线图](art/node-030.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

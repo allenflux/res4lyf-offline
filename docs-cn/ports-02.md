@@ -21,17 +21,7 @@
 
 工作流标识 `ConditioningBatch4`　·　菜单 `RES4LYF/conditioning`
 
-```mermaid
-flowchart LR
-    N["ConditioningBatch4"]
-    A["conditioning_0 · CONDITIONING"] -->|必填| N
-    B["conditioning_1 · CONDITIONING<br/>conditioning_2 · CONDITIONING<br/>conditioning_3 · CONDITIONING"] -->|可选| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ConditioningBatch4 · 接线图](art/node-011.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -47,17 +37,7 @@ flowchart LR
 
 工作流标识 `ConditioningBatch8`　·　菜单 `RES4LYF/conditioning`
 
-```mermaid
-flowchart LR
-    N["ConditioningBatch8"]
-    A["conditioning_0 · CONDITIONING"] -->|必填| N
-    B["conditioning_1 · CONDITIONING<br/>conditioning_2 · CONDITIONING<br/>conditioning_3 · CONDITIONING<br/>conditioning_4 · CONDITIONING<br/>另有 3 项"] -->|可选| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ConditioningBatch8 · 接线图](art/node-012.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -77,15 +57,7 @@ flowchart LR
 
 工作流标识 `ConditioningDownsample (T5)`　·　菜单 `RES4LYF/conditioning`
 
-```mermaid
-flowchart LR
-    N["ConditioningDownsample (T5)"]
-    A["conditioning · CONDITIONING<br/>token_limit · INT"] -->|必填| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ConditioningDownsample (T5) · 接线图](art/node-013.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -99,15 +71,7 @@ flowchart LR
 
 工作流标识 `ConditioningOrthoCollin`　·　菜单 `RES4LYF/conditioning`
 
-```mermaid
-flowchart LR
-    N["ConditioningOrthoCollin"]
-    A["conditioning_0 · CONDITIONING<br/>conditioning_1 · CONDITIONING<br/>t5_strength · FLOAT<br/>clip_strength · FLOAT"] -->|必填| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ConditioningOrthoCollin · 接线图](art/node-014.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -123,15 +87,7 @@ flowchart LR
 
 工作流标识 `ConditioningTruncate`　·　菜单 `RES4LYF/conditioning`
 
-```mermaid
-flowchart LR
-    N["ConditioningTruncate"]
-    A["conditioning · CONDITIONING"] -->|必填| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ConditioningTruncate · 接线图](art/node-015.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -144,17 +100,7 @@ flowchart LR
 
 工作流标识 `ConditioningZeroAndTruncate`　·　菜单 `RES4LYF/conditioning`
 
-```mermaid
-flowchart LR
-    N["ConditioningZeroAndTruncate"]
-    A["conditioning · CONDITIONING"] -->|必填| N
-    B["model · MODEL"] -->|可选| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ConditioningZeroAndTruncate · 接线图](art/node-016.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -168,15 +114,7 @@ flowchart LR
 
 工作流标识 `StableCascade_StageB_Conditioning64`　·　菜单 `RES4LYF/conditioning`
 
-```mermaid
-flowchart LR
-    N["StableCascade_StageB_Conditioning64"]
-    A["conditioning · CONDITIONING<br/>stage_c · LATENT"] -->|必填| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![StableCascade_StageB_Conditioning64 · 接线图](art/node-017.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -190,15 +128,7 @@ flowchart LR
 
 工作流标识 `StyleModelApplyStyle`　·　菜单 `RES4LYF/conditioning`
 
-```mermaid
-flowchart LR
-    N["StyleModelApplyStyle"]
-    A["conditioning · CONDITIONING<br/>style_model · STYLE_MODEL<br/>clip_vision_output · CLIP_VISION_OUTPUT<br/>strength · FLOAT"] -->|必填| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![StyleModelApplyStyle · 接线图](art/node-018.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -214,15 +144,7 @@ flowchart LR
 
 工作流标识 `Film Grain`　·　菜单 `RES4LYF/images`
 
-```mermaid
-flowchart LR
-    N["Film Grain"]
-    A["image · IMAGE<br/>density · FLOAT<br/>intensity · FLOAT<br/>highlights · FLOAT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Film Grain · 接线图](art/node-019.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -240,15 +162,7 @@ flowchart LR
 
 工作流标识 `Frame Select`　·　菜单 `RES4LYF/images`
 
-```mermaid
-flowchart LR
-    N["Frame Select"]
-    A["frames · IMAGE<br/>select · INT"] -->|必填| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Frame Select · 接线图](art/node-020.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

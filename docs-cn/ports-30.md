@@ -21,15 +21,7 @@
 
 工作流标识 `ConditioningToBase64`　·　菜单 `RES4LYF/utilities`
 
-```mermaid
-flowchart LR
-    N["ConditioningToBase64"]
-    A["conditioning · CONDITIONING"] -->|必填| N
-    N -->|输出| Z["string · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ConditioningToBase64 · 接线图](art/node-291.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -44,15 +36,7 @@ flowchart LR
 
 工作流标识 `SeedGenerator`　·　菜单 `RES4LYF/utilities`
 
-```mermaid
-flowchart LR
-    N["SeedGenerator"]
-    A["seed · INT"] -->|必填| N
-    N -->|输出| Z["seed · INT<br/>seed+1 · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SeedGenerator · 接线图](art/node-292.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -66,17 +50,7 @@ flowchart LR
 
 工作流标识 `PrepForUnsampling`　·　菜单 `RES4LYF/vae`
 
-```mermaid
-flowchart LR
-    N["PrepForUnsampling"]
-    A["resize_to_input · COMBO<br/>width · INT<br/>height · INT<br/>mask_channel · COMBO<br/>另有 4 项"] -->|必填| N
-    B["image_1 · IMAGE<br/>image_2 · IMAGE<br/>mask · IMAGE<br/>latent · LATENT<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["latent_1 · LATENT<br/>latent_2 · LATENT<br/>mask · MASK<br/>empty_latent · LATENT<br/>另有 2 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![PrepForUnsampling · 接线图](art/node-293.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -106,15 +80,7 @@ flowchart LR
 
 工作流标识 `StableCascade_StageC_VAEEncode_Exact`　·　菜单 `RES4LYF/vae`
 
-```mermaid
-flowchart LR
-    N["StableCascade_StageC_VAEEncode_Exact"]
-    A["image · IMAGE<br/>vae · VAE<br/>width · INT<br/>height · INT"] -->|必填| N
-    N -->|输出| Z["stage_c · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![StableCascade_StageC_VAEEncode_Exact · 接线图](art/node-294.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -130,17 +96,7 @@ flowchart LR
 
 工作流标识 `VAEEncodeAdvanced`　·　菜单 `RES4LYF/vae`
 
-```mermaid
-flowchart LR
-    N["VAEEncodeAdvanced"]
-    A["resize_to_input · COMBO<br/>width · INT<br/>height · INT<br/>mask_channel · COMBO<br/>另有 4 项"] -->|必填| N
-    B["image_1 · IMAGE<br/>image_2 · IMAGE<br/>mask · IMAGE<br/>latent · LATENT<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["latent_1 · LATENT<br/>latent_2 · LATENT<br/>mask · MASK<br/>empty_latent · LATENT<br/>另有 2 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![VAEEncodeAdvanced · 接线图](art/node-295.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -170,15 +126,7 @@ flowchart LR
 
 工作流标识 `VAEStyleTransferLatent`　·　菜单 `RES4LYF/vae`
 
-```mermaid
-flowchart LR
-    N["VAEStyleTransferLatent"]
-    A["method · COMBO<br/>latent · LATENT<br/>style_ref · LATENT<br/>vae · VAE"] -->|必填| N
-    N -->|输出| Z["latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![VAEStyleTransferLatent · 接线图](art/node-296.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -194,15 +142,7 @@ flowchart LR
 
 工作流标识 `CrossAttn_EraseReplace_HiDream`　·　菜单 `advanced/conditioning`
 
-```mermaid
-flowchart LR
-    N["CrossAttn_EraseReplace_HiDream"]
-    A["clip · CLIP<br/>t5xxl_erase · STRING<br/>llama_erase · STRING<br/>t5xxl_replace · STRING<br/>另有 5 项"] -->|必填| N
-    N -->|输出| Z["positive · CONDITIONING<br/>negative · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![CrossAttn_EraseReplace_HiDream · 接线图](art/node-297.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -224,17 +164,7 @@ flowchart LR
 
 工作流标识 `Mask Bounding Box Aspect Ratio`　·　菜单 `essentials/mask`
 
-```mermaid
-flowchart LR
-    N["Mask Bounding Box Aspect Ratio"]
-    A["padding · INT<br/>blur · INT<br/>aspect_ratio · FLOAT<br/>transpose · BOOLEAN"] -->|必填| N
-    B["image · IMAGE<br/>mask · MASK"] -->|可选| N
-    N -->|输出| Z["image · IMAGE<br/>mask · MASK<br/>mask_blurred · MASK<br/>x · INT<br/>另有 3 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mask Bounding Box Aspect Ratio · 接线图](art/node-298.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -258,15 +188,7 @@ flowchart LR
 
 工作流标识 `Mask Sketch`　·　菜单 `image`
 
-```mermaid
-flowchart LR
-    N["Mask Sketch"]
-    A["image · COMBO"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mask Sketch · 接线图](art/node-299.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -280,15 +202,7 @@ flowchart LR
 
 工作流标识 `Latent Upscale State Info`　·　菜单 `latent`
 
-```mermaid
-flowchart LR
-    N["Latent Upscale State Info"]
-    A["samples · LATENT<br/>upscale_method · COMBO<br/>scale_by · FLOAT"] -->|必填| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Latent Upscale State Info · 接线图](art/node-300.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

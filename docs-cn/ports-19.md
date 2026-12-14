@@ -21,17 +21,7 @@
 
 工作流标识 `ClownOptions_SigmaScaling_Beta`　·　菜单 `RES4LYF/sampler_options`
 
-```mermaid
-flowchart LR
-    N["ClownOptions Sigma Scaling"]
-    A["s_noise · FLOAT<br/>s_noise_substep · FLOAT<br/>noise_anchor_sde · FLOAT<br/>lying · FLOAT<br/>另有 3 项"] -->|必填| N
-    B["s_noises · SIGMAS<br/>s_noises_substep · SIGMAS<br/>options · OPTIONS"] -->|可选| N
-    N -->|输出| Z["options · OPTIONS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownOptions Sigma Scaling · 接线图](art/node-181.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -53,17 +43,7 @@ flowchart LR
 
 工作流标识 `ClownOptions_StepSize_Beta`　·　菜单 `RES4LYF/sampler_options`
 
-```mermaid
-flowchart LR
-    N["ClownOptions Step Size"]
-    A["overshoot_mode · COMBO<br/>overshoot_mode_substep · COMBO<br/>overshoot · FLOAT<br/>overshoot_substep · FLOAT"] -->|必填| N
-    B["options · OPTIONS"] -->|可选| N
-    N -->|输出| Z["options · OPTIONS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownOptions Step Size · 接线图](art/node-182.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -80,17 +60,7 @@ flowchart LR
 
 工作流标识 `ClownOptions_SwapSampler_Beta`　·　菜单 `RES4LYF/sampler_options`
 
-```mermaid
-flowchart LR
-    N["ClownOptions Swap Sampler"]
-    A["sampler_name · COMBO<br/>swap_below_err · FLOAT<br/>swap_at_step · INT<br/>log_err_to_console · BOOLEAN"] -->|必填| N
-    B["options · OPTIONS"] -->|可选| N
-    N -->|输出| Z["options · OPTIONS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownOptions Swap Sampler · 接线图](art/node-183.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -107,17 +77,7 @@ flowchart LR
 
 工作流标识 `ClownOptions_Tile_Beta`　·　菜单 `RES4LYF/sampler_options`
 
-```mermaid
-flowchart LR
-    N["ClownOptions Tile"]
-    A["tile_width · INT<br/>tile_height · INT"] -->|必填| N
-    B["options · OPTIONS"] -->|可选| N
-    N -->|输出| Z["options · OPTIONS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownOptions Tile · 接线图](art/node-184.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -132,17 +92,7 @@ flowchart LR
 
 工作流标识 `ClownOptions_Tile_Advanced_Beta`　·　菜单 `RES4LYF/sampler_options`
 
-```mermaid
-flowchart LR
-    N["ClownOptions Tile Advanced"]
-    A["tile_sizes · STRING"] -->|必填| N
-    B["options · OPTIONS"] -->|可选| N
-    N -->|输出| Z["options · OPTIONS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownOptions Tile Advanced · 接线图](art/node-185.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -156,17 +106,7 @@ flowchart LR
 
 工作流标识 `ClownOptions_FlowGuide`　·　菜单 `RES4LYF/sampler_options`
 
-```mermaid
-flowchart LR
-    N["ClownOptions_FlowGuide"]
-    A["sync_eps · FLOAT"] -->|必填| N
-    B["options · OPTIONS"] -->|可选| N
-    N -->|输出| Z["options · OPTIONS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownOptions_FlowGuide · 接线图](art/node-186.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -180,15 +120,7 @@ flowchart LR
 
 工作流标识 `ClownSamplerSelector_Beta`　·　菜单 `RES4LYF/sampler_options`
 
-```mermaid
-flowchart LR
-    N["ClownSamplerSelector"]
-    A["sampler_name · COMBO"] -->|必填| N
-    N -->|输出| Z["sampler_name · COMBO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownSamplerSelector · 接线图](art/node-187.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -201,17 +133,7 @@ flowchart LR
 
 工作流标识 `SharkOptions_Beta`　·　菜单 `RES4LYF/sampler_options`
 
-```mermaid
-flowchart LR
-    N["SharkOptions"]
-    A["noise_type_init · COMBO<br/>s_noise_init · FLOAT<br/>denoise_alt · FLOAT<br/>channelwise_cfg · BOOLEAN"] -->|必填| N
-    B["options · OPTIONS"] -->|可选| N
-    N -->|输出| Z["options · OPTIONS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SharkOptions · 接线图](art/node-188.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -228,15 +150,7 @@ flowchart LR
 
 工作流标识 `SharkOptions_GuideCond_Beta`　·　菜单 `RES4LYF/sampler_options`
 
-```mermaid
-flowchart LR
-    N["SharkOptions Guide Cond"]
-    B["positive · CONDITIONING<br/>negative · CONDITIONING<br/>cfg · FLOAT<br/>options · OPTIONS"] -->|可选| N
-    N -->|输出| Z["options · OPTIONS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SharkOptions Guide Cond · 接线图](art/node-189.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -252,15 +166,7 @@ flowchart LR
 
 工作流标识 `SharkOptions_GuideConds_Beta`　·　菜单 `RES4LYF/sampler_options`
 
-```mermaid
-flowchart LR
-    N["SharkOptions Guide Conds"]
-    B["positive_masked · CONDITIONING<br/>positive_unmasked · CONDITIONING<br/>negative_masked · CONDITIONING<br/>negative_unmasked · CONDITIONING<br/>另有 3 项"] -->|可选| N
-    N -->|输出| Z["options · OPTIONS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SharkOptions Guide Conds · 接线图](art/node-190.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

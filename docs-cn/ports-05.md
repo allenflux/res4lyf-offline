@@ -21,15 +21,7 @@
 
 工作流标识 `Frame Select Latent`　·　菜单 `RES4LYF/latents`
 
-```mermaid
-flowchart LR
-    N["Frame Select Latent"]
-    A["frames · IMAGE<br/>select · INT"] -->|必填| N
-    N -->|输出| Z["latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Frame Select Latent · 接线图](art/node-041.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -43,15 +35,7 @@ flowchart LR
 
 工作流标识 `Frame Select Latent Raw`　·　菜单 `RES4LYF/latents`
 
-```mermaid
-flowchart LR
-    N["Frame Select Latent Raw"]
-    A["frames · IMAGE<br/>select · INT"] -->|必填| N
-    N -->|输出| Z["latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Frame Select Latent Raw · 接线图](art/node-042.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -65,15 +49,7 @@ flowchart LR
 
 工作流标识 `Frames Concat Latent`　·　菜单 `RES4LYF/latents`
 
-```mermaid
-flowchart LR
-    N["Frames Concat Latent"]
-    A["frames_0 · LATENT<br/>frames_1 · LATENT"] -->|必填| N
-    N -->|输出| Z["latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Frames Concat Latent · 接线图](art/node-043.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -87,15 +63,7 @@ flowchart LR
 
 工作流标识 `Frames Concat Latent Raw`　·　菜单 `RES4LYF/latents`
 
-```mermaid
-flowchart LR
-    N["Frames Concat Latent Raw"]
-    A["frames_0 · LATENT<br/>frames_1 · LATENT"] -->|必填| N
-    N -->|输出| Z["latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Frames Concat Latent Raw · 接线图](art/node-044.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -109,15 +77,7 @@ flowchart LR
 
 工作流标识 `Frames Slice Latent`　·　菜单 `RES4LYF/latents`
 
-```mermaid
-flowchart LR
-    N["Frames Slice Latent"]
-    A["frames · LATENT<br/>start · INT<br/>stop · INT"] -->|必填| N
-    N -->|输出| Z["latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Frames Slice Latent · 接线图](art/node-045.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -132,15 +92,7 @@ flowchart LR
 
 工作流标识 `Frames Slice Latent Raw`　·　菜单 `RES4LYF/latents`
 
-```mermaid
-flowchart LR
-    N["Frames Slice Latent Raw"]
-    A["frames · LATENT<br/>start · INT<br/>stop · INT"] -->|必填| N
-    N -->|输出| Z["latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Frames Slice Latent Raw · 接线图](art/node-046.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -155,15 +107,7 @@ flowchart LR
 
 工作流标识 `Latent Batcher`　·　菜单 `RES4LYF/latents`
 
-```mermaid
-flowchart LR
-    N["Latent Batcher"]
-    A["latent · LATENT<br/>batch_size · INT"] -->|必填| N
-    N -->|输出| Z["latent_batch · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Latent Batcher · 接线图](art/node-047.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -177,15 +121,7 @@ flowchart LR
 
 工作流标识 `Latent Channels From To`　·　菜单 `RES4LYF/latents`
 
-```mermaid
-flowchart LR
-    N["Latent Channels From To"]
-    A["latent_to · LATENT<br/>latent_from · LATENT"] -->|必填| N
-    N -->|输出| Z["latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Latent Channels From To · 接线图](art/node-048.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -199,15 +135,7 @@ flowchart LR
 
 工作流标识 `Latent Clear State Info`　·　菜单 `RES4LYF/latents`
 
-```mermaid
-flowchart LR
-    N["Latent Clear State Info"]
-    A["latent · LATENT"] -->|必填| N
-    N -->|输出| Z["latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Latent Clear State Info · 接线图](art/node-049.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -220,17 +148,7 @@ flowchart LR
 
 工作流标识 `Latent CropGuides State Info`　·　菜单 `RES4LYF/latents`
 
-```mermaid
-flowchart LR
-    N["Latent CropGuides State Info"]
-    A["latent · LATENT"] -->|必填| N
-    B["positive · CONDITIONING<br/>negative · CONDITIONING"] -->|可选| N
-    N -->|输出| Z["latent · LATENT<br/>positive · CONDITIONING<br/>negative · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Latent CropGuides State Info · 接线图](art/node-050.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

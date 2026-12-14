@@ -21,17 +21,7 @@
 
 工作流标识 `ClownGuide_FrequencySeparation`　·　菜单 `RES4LYF/sampler_extensions`
 
-```mermaid
-flowchart LR
-    N["ClownGuide_FrequencySeparation"]
-    A["apply_to · COMBO<br/>method · COMBO<br/>sigma · FLOAT<br/>kernel_size · INT<br/>另有 5 项"] -->|必填| N
-    B["mask · MASK"] -->|可选| N
-    N -->|输出| Z["guides · GUIDES"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownGuide_FrequencySeparation · 接线图](art/node-151.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -53,17 +43,7 @@ flowchart LR
 
 工作流标识 `ClownGuide_Style_EdgeWidth`　·　菜单 `RES4LYF/sampler_extensions`
 
-```mermaid
-flowchart LR
-    N["ClownGuide_Style_EdgeWidth"]
-    A["edge_width · INT"] -->|必填| N
-    B["guides · GUIDES"] -->|可选| N
-    N -->|输出| Z["guides · GUIDES"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownGuide_Style_EdgeWidth · 接线图](art/node-152.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -77,17 +57,7 @@ flowchart LR
 
 工作流标识 `ClownGuide_Style_TileSize`　·　菜单 `RES4LYF/sampler_extensions`
 
-```mermaid
-flowchart LR
-    N["ClownGuide_Style_TileSize"]
-    A["height · INT<br/>width · INT<br/>padding · INT"] -->|必填| N
-    B["guides · GUIDES"] -->|可选| N
-    N -->|输出| Z["guides · GUIDES"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownGuide_Style_TileSize · 接线图](art/node-153.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -103,17 +73,7 @@ flowchart LR
 
 工作流标识 `ClownGuide_StyleNorm_Advanced_HiDream`　·　菜单 `RES4LYF/sampler_extensions`
 
-```mermaid
-flowchart LR
-    N["ClownGuide_StyleNorm_Advanced_HiDream"]
-    A["weight · FLOAT<br/>weight_scheduler · COMBO<br/>double_blocks · STRING<br/>double_weights · STRING<br/>另有 52 项"] -->|必填| N
-    B["guide · LATENT<br/>mask · MASK<br/>weights · SIGMAS<br/>guides · GUIDES"] -->|可选| N
-    N -->|输出| Z["guides · GUIDES"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownGuide_StyleNorm_Advanced_HiDream · 接线图](art/node-154.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -185,17 +145,7 @@ flowchart LR
 
 工作流标识 `ClownGuides_Beta`　·　菜单 `RES4LYF/sampler_extensions`
 
-```mermaid
-flowchart LR
-    N["ClownGuides"]
-    A["guide_mode · COMBO<br/>channelwise_mode · BOOLEAN<br/>projection_mode · BOOLEAN<br/>weight_masked · FLOAT<br/>另有 10 项"] -->|必填| N
-    B["guide_masked · LATENT<br/>guide_unmasked · LATENT<br/>mask · MASK<br/>weights_masked · SIGMAS<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["guides · GUIDES"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownGuides · 接线图](art/node-155.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -226,17 +176,7 @@ flowchart LR
 
 工作流标识 `ClownGuides_Sync`　·　菜单 `RES4LYF/sampler_extensions`
 
-```mermaid
-flowchart LR
-    N["ClownGuides Sync"]
-    A["weight_masked · FLOAT<br/>weight_unmasked · FLOAT<br/>weight_scheduler_masked · COMBO<br/>weight_scheduler_unmasked · COMBO<br/>另有 13 项"] -->|必填| N
-    B["guide_masked · LATENT<br/>guide_unmasked · LATENT<br/>mask · MASK<br/>weights_masked · SIGMAS<br/>另有 3 项"] -->|可选| N
-    N -->|输出| Z["guides · GUIDES"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownGuides Sync · 接线图](art/node-156.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -272,17 +212,7 @@ flowchart LR
 
 工作流标识 `ClownGuides_Sync_Advanced`　·　菜单 `RES4LYF/sampler_extensions`
 
-```mermaid
-flowchart LR
-    N["ClownGuides Sync_Advanced"]
-    A["weight_masked · FLOAT<br/>weight_unmasked · FLOAT<br/>weight_scheduler_masked · COMBO<br/>weight_scheduler_unmasked · COMBO<br/>另有 57 项"] -->|必填| N
-    B["guide_masked · LATENT<br/>guide_unmasked · LATENT<br/>mask · MASK<br/>mask_sync · MASK<br/>另有 16 项"] -->|可选| N
-    N -->|输出| Z["guides · GUIDES"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownGuides Sync_Advanced · 接线图](art/node-157.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -375,17 +305,7 @@ flowchart LR
 
 工作流标识 `ClownGuides_VideoAudioMask`　·　菜单 `RES4LYF/sampler_extensions`
 
-```mermaid
-flowchart LR
-    N["ClownGuides VideoAudio Mask"]
-    A["latent · LATENT<br/>model_type · COMBO<br/>start_time · FLOAT<br/>end_time · FLOAT<br/>另有 5 项"] -->|必填| N
-    B["spatial_mask · MASK"] -->|可选| N
-    N -->|输出| Z["mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownGuides VideoAudio Mask · 接线图](art/node-158.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -407,17 +327,7 @@ flowchart LR
 
 工作流标识 `ClownGuidesAB_Beta`　·　菜单 `RES4LYF/sampler_extensions`
 
-```mermaid
-flowchart LR
-    N["ClownGuidesAB"]
-    A["guide_mode · COMBO<br/>channelwise_mode · BOOLEAN<br/>projection_mode · BOOLEAN<br/>weight_A · FLOAT<br/>另有 10 项"] -->|必填| N
-    B["guide_A · LATENT<br/>guide_B · LATENT<br/>mask_A · MASK<br/>mask_B · MASK<br/>另有 2 项"] -->|可选| N
-    N -->|输出| Z["guides · GUIDES"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownGuidesAB · 接线图](art/node-159.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -449,17 +359,7 @@ flowchart LR
 
 工作流标识 `ClownStyle_Attn_MMDiT`　·　菜单 `RES4LYF/sampler_extensions`
 
-```mermaid
-flowchart LR
-    N["ClownStyle_Attn_MMDiT"]
-    A["mode · COMBO<br/>apply_to · COMBO<br/>block_type · COMBO<br/>block_list · STRING<br/>另有 10 项"] -->|必填| N
-    B["mask · MASK<br/>blocks · BLOCKS"] -->|可选| N
-    N -->|输出| Z["blocks · BLOCKS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownStyle_Attn_MMDiT · 接线图](art/node-160.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

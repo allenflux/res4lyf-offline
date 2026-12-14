@@ -21,15 +21,7 @@
 
 工作流标识 `ModelTimestepPatcher`　·　菜单 `RES4LYF/model_shift`
 
-```mermaid
-flowchart LR
-    N["ModelTimestepPatcher"]
-    A["model · MODEL<br/>scaling · COMBO<br/>shift · FLOAT"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ModelTimestepPatcher · 接线图](art/node-131.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -44,15 +36,7 @@ flowchart LR
 
 工作流标识 `AdvancedNoise`　·　菜单 `RES4LYF/noise`
 
-```mermaid
-flowchart LR
-    N["AdvancedNoise"]
-    A["alpha · FLOAT<br/>k · FLOAT<br/>noise_seed · INT<br/>noise_type · COMBO"] -->|必填| N
-    N -->|输出| Z["NOISE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![AdvancedNoise · 接线图](art/node-132.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -68,17 +52,7 @@ flowchart LR
 
 工作流标识 `LatentNoiseBatch_fractal`　·　菜单 `RES4LYF/noise`
 
-```mermaid
-flowchart LR
-    N["LatentNoiseBatch_fractal"]
-    A["latent · LATENT<br/>alpha · FLOAT<br/>k_flip · BOOLEAN<br/>steps · INT<br/>另有 1 项"] -->|必填| N
-    B["alphas · SIGMAS<br/>ks · SIGMAS<br/>steps_ · SIGMAS"] -->|可选| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LatentNoiseBatch_fractal · 接线图](art/node-133.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -98,17 +72,7 @@ flowchart LR
 
 工作流标识 `LatentNoiseBatch_gaussian`　·　菜单 `RES4LYF/noise`
 
-```mermaid
-flowchart LR
-    N["LatentNoiseBatch_gaussian"]
-    A["latent · LATENT<br/>mean · FLOAT<br/>std · FLOAT<br/>steps · INT<br/>另有 1 项"] -->|必填| N
-    B["means · SIGMAS<br/>stds · SIGMAS<br/>steps_ · SIGMAS"] -->|可选| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LatentNoiseBatch_gaussian · 接线图](art/node-134.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -128,17 +92,7 @@ flowchart LR
 
 工作流标识 `LatentNoiseBatch_gaussian_channels`　·　菜单 `RES4LYF/noise`
 
-```mermaid
-flowchart LR
-    N["LatentNoiseBatch_gaussian_channels"]
-    A["latent · LATENT<br/>mean · FLOAT<br/>mean_luminosity · FLOAT<br/>mean_cyan_red · FLOAT<br/>另有 5 项"] -->|必填| N
-    B["means · SIGMAS<br/>mean_luminositys · SIGMAS<br/>mean_cyan_reds · SIGMAS<br/>mean_lime_purples · SIGMAS<br/>另有 2 项"] -->|可选| N
-    N -->|输出| Z["latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LatentNoiseBatch_gaussian_channels · 接线图](art/node-135.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -165,17 +119,7 @@ flowchart LR
 
 工作流标识 `LatentNoiseBatch_perlin`　·　菜单 `RES4LYF/noise`
 
-```mermaid
-flowchart LR
-    N["LatentNoiseBatch_perlin"]
-    A["seed · INT<br/>width · INT<br/>height · INT<br/>batch_size · INT<br/>另有 1 项"] -->|必填| N
-    B["details · SIGMAS"] -->|可选| N
-    N -->|输出| Z["latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LatentNoiseBatch_perlin · 接线图](art/node-136.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -193,17 +137,7 @@ flowchart LR
 
 工作流标识 `LatentNoised`　·　菜单 `RES4LYF/noise`
 
-```mermaid
-flowchart LR
-    N["LatentNoised"]
-    A["add_noise · BOOLEAN<br/>noise_is_latent · BOOLEAN<br/>noise_type · COMBO<br/>alpha · FLOAT<br/>另有 5 项"] -->|必填| N
-    B["latent_noise · LATENT<br/>mask · MASK"] -->|可选| N
-    N -->|输出| Z["latent_noised · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LatentNoised · 接线图](art/node-137.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -226,17 +160,7 @@ flowchart LR
 
 工作流标识 `LatentNoiseList`　·　菜单 `RES4LYF/noise`
 
-```mermaid
-flowchart LR
-    N["LatentNoiseList"]
-    A["latent · LATENT<br/>alpha · FLOAT<br/>k_flip · BOOLEAN<br/>steps · INT<br/>另有 1 项"] -->|必填| N
-    B["alphas · SIGMAS<br/>ks · SIGMAS"] -->|可选| N
-    N -->|输出| Z["latent_list · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LatentNoiseList · 接线图](art/node-138.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -255,15 +179,7 @@ flowchart LR
 
 工作流标识 `LayerPatcher`　·　菜单 `RES4LYF/patchers`
 
-```mermaid
-flowchart LR
-    N["LayerPatcher"]
-    A["model · MODEL<br/>embedder · COMBO<br/>gates · COMBO<br/>last_layer · COMBO<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LayerPatcher · 接线图](art/node-139.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -280,17 +196,7 @@ flowchart LR
 
 工作流标识 `Conditioning Recast FP64`　·　菜单 `RES4LYF/precision`
 
-```mermaid
-flowchart LR
-    N["Conditioning Recast FP64"]
-    A["cond_0 · CONDITIONING"] -->|必填| N
-    B["cond_1 · CONDITIONING"] -->|可选| N
-    N -->|输出| Z["cond_0_recast · CONDITIONING<br/>cond_1_recast · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Conditioning Recast FP64 · 接线图](art/node-140.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

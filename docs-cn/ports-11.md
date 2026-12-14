@@ -21,15 +21,7 @@
 
 工作流标识 `TemporalCrossAttnMask`　·　菜单 `RES4LYF/masks`
 
-```mermaid
-flowchart LR
-    N["TemporalCrossAttnMask"]
-    A["cross_attn_start · INT<br/>cross_attn_stop · INT"] -->|必填| N
-    N -->|输出| Z["temporal_mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TemporalCrossAttnMask · 接线图](art/node-101.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -43,15 +35,7 @@ flowchart LR
 
 工作流标识 `TemporalMaskGenerator`　·　菜单 `RES4LYF/masks`
 
-```mermaid
-flowchart LR
-    N["TemporalMaskGenerator"]
-    A["switch_frame · INT<br/>frames · INT<br/>invert_mask · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["temporal_mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TemporalMaskGenerator · 接线图](art/node-102.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -66,15 +50,7 @@ flowchart LR
 
 工作流标识 `TemporalSplitAttnMask`　·　菜单 `RES4LYF/masks`
 
-```mermaid
-flowchart LR
-    N["TemporalSplitAttnMask"]
-    A["self_attn_start · INT<br/>self_attn_stop · INT<br/>cross_attn_start · INT<br/>cross_attn_stop · INT"] -->|必填| N
-    N -->|输出| Z["temporal_mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TemporalSplitAttnMask · 接线图](art/node-103.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -90,15 +66,7 @@ flowchart LR
 
 工作流标识 `TemporalSplitAttnMask (Midframe)`　·　菜单 `RES4LYF/masks`
 
-```mermaid
-flowchart LR
-    N["TemporalSplitAttnMask (Midframe)"]
-    A["self_attn_midframe · INT<br/>cross_attn_midframe · INT<br/>self_attn_invert · BOOLEAN<br/>cross_attn_invert · BOOLEAN<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["temporal_mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TemporalSplitAttnMask (Midframe) · 接线图](art/node-104.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -115,15 +83,7 @@ flowchart LR
 
 工作流标识 `ClownpileModelWanVideo`　·　菜单 `RES4LYF/model`
 
-```mermaid
-flowchart LR
-    N["ClownpileModelWanVideo"]
-    A["model · MODEL<br/>backend · COMBO<br/>fullgraph · BOOLEAN<br/>mode · COMBO<br/>另有 5 项"] -->|必填| N
-    N -->|输出| Z["MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownpileModelWanVideo · 接线图](art/node-105.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -144,15 +104,7 @@ flowchart LR
 
 工作流标识 `UNetSave`　·　菜单 `RES4LYF/model_merging`
 
-```mermaid
-flowchart LR
-    N["UNetSave"]
-    A["model · MODEL<br/>filename_prefix · STRING"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![UNetSave · 接线图](art/node-106.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -167,15 +119,7 @@ flowchart LR
 
 工作流标识 `FluxGuidanceDisable`　·　菜单 `RES4LYF/model_patches`
 
-```mermaid
-flowchart LR
-    N["FluxGuidanceDisable"]
-    A["model · MODEL<br/>disable · BOOLEAN<br/>zero_clip_L · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![FluxGuidanceDisable · 接线图](art/node-107.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -190,15 +134,7 @@ flowchart LR
 
 工作流标识 `FluxOrthoCFGPatcher`　·　菜单 `RES4LYF/model_patches`
 
-```mermaid
-flowchart LR
-    N["FluxOrthoCFGPatcher"]
-    A["model · MODEL<br/>enable · BOOLEAN<br/>ortho_T5 · BOOLEAN<br/>ortho_clip_L · BOOLEAN<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![FluxOrthoCFGPatcher · 接线图](art/node-108.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -215,15 +151,7 @@ flowchart LR
 
 工作流标识 `ReAuraPatcher`　·　菜单 `RES4LYF/model_patches`
 
-```mermaid
-flowchart LR
-    N["ReAuraPatcher"]
-    A["model · MODEL<br/>style_dtype · COMBO<br/>enable · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ReAuraPatcher · 接线图](art/node-109.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -238,15 +166,7 @@ flowchart LR
 
 工作流标识 `ReAuraPatcherAdvanced`　·　菜单 `RES4LYF/model_patches`
 
-```mermaid
-flowchart LR
-    N["ReAuraPatcherAdvanced"]
-    A["model · MODEL<br/>doublelayer_blocks · STRING<br/>singlelayer_blocks · STRING<br/>style_dtype · COMBO<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ReAuraPatcherAdvanced · 接线图](art/node-110.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

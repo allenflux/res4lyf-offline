@@ -21,15 +21,7 @@
 
 工作流标识 `ReChromaPatcher`　·　菜单 `RES4LYF/model_patches`
 
-```mermaid
-flowchart LR
-    N["ReChromaPatcher"]
-    A["model · MODEL<br/>style_dtype · COMBO<br/>enable · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ReChromaPatcher · 接线图](art/node-111.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -44,15 +36,7 @@ flowchart LR
 
 工作流标识 `ReChromaPatcherAdvanced`　·　菜单 `RES4LYF/model_patches`
 
-```mermaid
-flowchart LR
-    N["ReChromaPatcherAdvanced"]
-    A["model · MODEL<br/>doublestream_blocks · STRING<br/>singlestream_blocks · STRING<br/>style_dtype · COMBO<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ReChromaPatcherAdvanced · 接线图](art/node-112.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -69,15 +53,7 @@ flowchart LR
 
 工作流标识 `ReFluxPatcher`　·　菜单 `RES4LYF/model_patches`
 
-```mermaid
-flowchart LR
-    N["ReFluxPatcher"]
-    A["model · MODEL<br/>style_dtype · COMBO<br/>enable · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ReFluxPatcher · 接线图](art/node-113.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -92,15 +68,7 @@ flowchart LR
 
 工作流标识 `ReFluxPatcherAdvanced`　·　菜单 `RES4LYF/model_patches`
 
-```mermaid
-flowchart LR
-    N["ReFluxPatcherAdvanced"]
-    A["model · MODEL<br/>doublestream_blocks · STRING<br/>singlestream_blocks · STRING<br/>style_dtype · COMBO<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ReFluxPatcherAdvanced · 接线图](art/node-114.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -117,15 +85,7 @@ flowchart LR
 
 工作流标识 `ReHiDreamPatcher`　·　菜单 `RES4LYF/model_patches`
 
-```mermaid
-flowchart LR
-    N["ReHiDreamPatcher"]
-    A["model · MODEL<br/>style_dtype · COMBO<br/>enable · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ReHiDreamPatcher · 接线图](art/node-115.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -140,15 +100,7 @@ flowchart LR
 
 工作流标识 `ReHiDreamPatcherAdvanced`　·　菜单 `RES4LYF/model_patches`
 
-```mermaid
-flowchart LR
-    N["ReHiDreamPatcherAdvanced"]
-    A["model · MODEL<br/>double_stream_blocks · STRING<br/>single_stream_blocks · STRING<br/>style_dtype · COMBO<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ReHiDreamPatcherAdvanced · 接线图](art/node-116.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -165,15 +117,7 @@ flowchart LR
 
 工作流标识 `ReLTXVPatcher`　·　菜单 `RES4LYF/model_patches`
 
-```mermaid
-flowchart LR
-    N["ReLTXVPatcher"]
-    A["model · MODEL<br/>style_dtype · COMBO<br/>enable · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ReLTXVPatcher · 接线图](art/node-117.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -188,15 +132,7 @@ flowchart LR
 
 工作流标识 `ReLTXVPatcherAdvanced`　·　菜单 `RES4LYF/model_patches`
 
-```mermaid
-flowchart LR
-    N["ReLTXVPatcherAdvanced"]
-    A["model · MODEL<br/>doublestream_blocks · STRING<br/>singlestream_blocks · STRING<br/>style_dtype · COMBO<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ReLTXVPatcherAdvanced · 接线图](art/node-118.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -213,15 +149,7 @@ flowchart LR
 
 工作流标识 `ReReduxPatcher`　·　菜单 `RES4LYF/model_patches`
 
-```mermaid
-flowchart LR
-    N["ReReduxPatcher"]
-    A["style_model · STYLE_MODEL<br/>style_dtype · COMBO<br/>enable · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["style_model · STYLE_MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ReReduxPatcher · 接线图](art/node-119.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -236,15 +164,7 @@ flowchart LR
 
 工作流标识 `ReSD35Patcher`　·　菜单 `RES4LYF/model_patches`
 
-```mermaid
-flowchart LR
-    N["ReSD35Patcher"]
-    A["model · MODEL<br/>style_dtype · COMBO<br/>enable · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ReSD35Patcher · 接线图](art/node-120.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

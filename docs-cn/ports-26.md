@@ -21,17 +21,7 @@
 
 工作流标识 `Sigmas Mult`　·　菜单 `RES4LYF/sigmas`
 
-```mermaid
-flowchart LR
-    N["Sigmas Mult"]
-    A["sigmas · SIGMAS<br/>multiplier · FLOAT"] -->|必填| N
-    B["sigmas2 · SIGMAS"] -->|可选| N
-    N -->|输出| Z["SIGMAS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Sigmas Mult · 接线图](art/node-251.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -46,15 +36,7 @@ flowchart LR
 
 工作流标识 `Sigmas Noise Inversion`　·　菜单 `RES4LYF/sigmas`
 
-```mermaid
-flowchart LR
-    N["Sigmas Noise Inversion"]
-    A["sigmas · SIGMAS"] -->|必填| N
-    N -->|输出| Z["sigmas_fwd · SIGMAS<br/>sigmas_rev · SIGMAS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Sigmas Noise Inversion · 接线图](art/node-252.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -68,15 +50,7 @@ flowchart LR
 
 工作流标识 `Sigmas NormalizingFlows`　·　菜单 `RES4LYF/sigmas`
 
-```mermaid
-flowchart LR
-    N["Sigmas NormalizingFlows"]
-    A["steps · INT<br/>start_value · FLOAT<br/>end_value · FLOAT<br/>flow_type · COMBO<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["SIGMAS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Sigmas NormalizingFlows · 接线图](art/node-253.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -94,15 +68,7 @@ flowchart LR
 
 工作流标识 `Sigmas Pad`　·　菜单 `RES4LYF/sigmas`
 
-```mermaid
-flowchart LR
-    N["Sigmas Pad"]
-    A["sigmas · SIGMAS<br/>value · FLOAT"] -->|必填| N
-    N -->|输出| Z["SIGMAS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Sigmas Pad · 接线图](art/node-254.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -116,15 +82,7 @@ flowchart LR
 
 工作流标识 `Sigmas Percentile`　·　菜单 `RES4LYF/sigmas`
 
-```mermaid
-flowchart LR
-    N["Sigmas Percentile"]
-    A["sigmas · SIGMAS<br/>percentile_min · FLOAT<br/>percentile_max · FLOAT<br/>target_min · FLOAT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["SIGMAS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Sigmas Percentile · 接线图](art/node-255.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -142,15 +100,7 @@ flowchart LR
 
 工作流标识 `Sigmas PersistentHomology`　·　菜单 `RES4LYF/sigmas`
 
-```mermaid
-flowchart LR
-    N["Sigmas PersistentHomology"]
-    A["steps · INT<br/>start_value · FLOAT<br/>end_value · FLOAT<br/>persistence_type · COMBO<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["SIGMAS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Sigmas PersistentHomology · 接线图](art/node-256.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -168,15 +118,7 @@ flowchart LR
 
 工作流标识 `Sigmas Power`　·　菜单 `RES4LYF/sigmas`
 
-```mermaid
-flowchart LR
-    N["Sigmas Power"]
-    A["sigmas · SIGMAS<br/>power · FLOAT"] -->|必填| N
-    N -->|输出| Z["SIGMAS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Sigmas Power · 接线图](art/node-257.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -190,17 +132,7 @@ flowchart LR
 
 工作流标识 `Sigmas QuantileNorm`　·　菜单 `RES4LYF/sigmas`
 
-```mermaid
-flowchart LR
-    N["Sigmas QuantileNorm"]
-    A["sigmas · SIGMAS<br/>target_distribution · COMBO<br/>num_quantiles · INT"] -->|必填| N
-    B["reference_sigmas · SIGMAS"] -->|可选| N
-    N -->|输出| Z["SIGMAS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Sigmas QuantileNorm · 接线图](art/node-258.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -216,15 +148,7 @@ flowchart LR
 
 工作流标识 `Sigmas Quotient`　·　菜单 `RES4LYF/sigmas`
 
-```mermaid
-flowchart LR
-    N["Sigmas Quotient"]
-    A["sigmas · SIGMAS<br/>divisor · FLOAT"] -->|必填| N
-    N -->|输出| Z["SIGMAS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Sigmas Quotient · 接线图](art/node-259.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -238,15 +162,7 @@ flowchart LR
 
 工作流标识 `Sigmas ReactionDiffusion`　·　菜单 `RES4LYF/sigmas`
 
-```mermaid
-flowchart LR
-    N["Sigmas ReactionDiffusion"]
-    A["sigmas · SIGMAS<br/>system · COMBO<br/>iterations · INT<br/>dt · FLOAT<br/>另有 5 项"] -->|必填| N
-    N -->|输出| Z["SIGMAS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Sigmas ReactionDiffusion · 接线图](art/node-260.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

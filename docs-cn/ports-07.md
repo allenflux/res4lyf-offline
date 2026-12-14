@@ -21,17 +21,7 @@
 
 工作流标识 `LatentBatch_channels`　·　菜单 `RES4LYF/latents`
 
-```mermaid
-flowchart LR
-    N["LatentBatch_channels"]
-    A["latent · LATENT<br/>mode · COMBO<br/>luminosity · FLOAT<br/>cyan_red · FLOAT<br/>另有 2 项"] -->|必填| N
-    B["luminositys · SIGMAS<br/>cyan_reds · SIGMAS<br/>lime_purples · SIGMAS<br/>pattern_structures · SIGMAS"] -->|可选| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LatentBatch_channels · 接线图](art/node-061.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -53,17 +43,7 @@ flowchart LR
 
 工作流标识 `LatentBatch_channels_16`　·　菜单 `RES4LYF/latents`
 
-```mermaid
-flowchart LR
-    N["LatentBatch_channels_16"]
-    A["latent · LATENT<br/>mode · COMBO<br/>chan_1 · FLOAT<br/>chan_2 · FLOAT<br/>另有 14 项"] -->|必填| N
-    B["chan_1s · SIGMAS<br/>chan_2s · SIGMAS<br/>chan_3s · SIGMAS<br/>chan_4s · SIGMAS<br/>另有 12 项"] -->|可选| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LatentBatch_channels_16 · 接线图](art/node-062.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -109,17 +89,7 @@ flowchart LR
 
 工作流标识 `LatentPhaseMagnitude`　·　菜单 `RES4LYF/latents`
 
-```mermaid
-flowchart LR
-    N["LatentPhaseMagnitude"]
-    A["latent_0_batch · LATENT<br/>latent_1_batch · LATENT<br/>phase_mix_power · FLOAT<br/>magnitude_mix_power · FLOAT<br/>另有 17 项"] -->|必填| N
-    B["phase_mix_powers · SIGMAS<br/>magnitude_mix_powers · SIGMAS<br/>phase_luminositys · SIGMAS<br/>phase_cyan_reds · SIGMAS<br/>另有 6 项"] -->|可选| N
-    N -->|输出| Z["latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LatentPhaseMagnitude · 接线图](art/node-063.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -162,17 +132,7 @@ flowchart LR
 
 工作流标识 `LatentPhaseMagnitudeMultiply`　·　菜单 `RES4LYF/latents`
 
-```mermaid
-flowchart LR
-    N["LatentPhaseMagnitudeMultiply"]
-    A["latent_0_batch · LATENT<br/>phase_luminosity · FLOAT<br/>phase_cyan_red · FLOAT<br/>phase_lime_purple · FLOAT<br/>另有 7 项"] -->|必填| N
-    B["phase_luminositys · SIGMAS<br/>phase_cyan_reds · SIGMAS<br/>phase_lime_purples · SIGMAS<br/>phase_pattern_structures · SIGMAS<br/>另有 4 项"] -->|可选| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LatentPhaseMagnitudeMultiply · 接线图](art/node-064.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -203,17 +163,7 @@ flowchart LR
 
 工作流标识 `LatentPhaseMagnitudeOffset`　·　菜单 `RES4LYF/latents`
 
-```mermaid
-flowchart LR
-    N["LatentPhaseMagnitudeOffset"]
-    A["latent_0_batch · LATENT<br/>phase_luminosity · FLOAT<br/>phase_cyan_red · FLOAT<br/>phase_lime_purple · FLOAT<br/>另有 7 项"] -->|必填| N
-    B["phase_luminositys · SIGMAS<br/>phase_cyan_reds · SIGMAS<br/>phase_lime_purples · SIGMAS<br/>phase_pattern_structures · SIGMAS<br/>另有 4 项"] -->|可选| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LatentPhaseMagnitudeOffset · 接线图](art/node-065.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -244,17 +194,7 @@ flowchart LR
 
 工作流标识 `LatentPhaseMagnitudePower`　·　菜单 `RES4LYF/latents`
 
-```mermaid
-flowchart LR
-    N["LatentPhaseMagnitudePower"]
-    A["latent_0_batch · LATENT<br/>phase_luminosity · FLOAT<br/>phase_cyan_red · FLOAT<br/>phase_lime_purple · FLOAT<br/>另有 7 项"] -->|必填| N
-    B["phase_luminositys · SIGMAS<br/>phase_cyan_reds · SIGMAS<br/>phase_lime_purples · SIGMAS<br/>phase_pattern_structures · SIGMAS<br/>另有 4 项"] -->|可选| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LatentPhaseMagnitudePower · 接线图](art/node-066.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -285,15 +225,7 @@ flowchart LR
 
 工作流标识 `LatentUpscaleWithVAE`　·　菜单 `RES4LYF/latents`
 
-```mermaid
-flowchart LR
-    N["LatentUpscaleWithVAE"]
-    A["latent · LATENT<br/>width · INT<br/>height · INT<br/>vae · VAE"] -->|必填| N
-    N -->|输出| Z["latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LatentUpscaleWithVAE · 接线图](art/node-067.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -309,17 +241,7 @@ flowchart LR
 
 工作流标识 `ClownInpaint`　·　菜单 `RES4LYF/legacy/sampler_extensions`
 
-```mermaid
-flowchart LR
-    N["Legacy2_ClownInpaint"]
-    A["guide_weight · FLOAT<br/>guide_weight_bkg · FLOAT<br/>guide_weight_scheduler · COMBO<br/>guide_weight_scheduler_bkg · COMBO<br/>另有 2 项"] -->|必填| N
-    B["model · MODEL<br/>positive_inpaint · CONDITIONING<br/>positive_bkg · CONDITIONING<br/>negative · CONDITIONING<br/>另有 4 项"] -->|可选| N
-    N -->|输出| Z["model · MODEL<br/>positive · CONDITIONING<br/>negative · CONDITIONING<br/>latent · LATENT<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Legacy2_ClownInpaint · 接线图](art/node-068.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -349,17 +271,7 @@ flowchart LR
 
 工作流标识 `ClownInpaintSimple`　·　菜单 `RES4LYF/legacy/sampler_extensions`
 
-```mermaid
-flowchart LR
-    N["Legacy2_ClownInpaintSimple"]
-    A["guide_weight · FLOAT<br/>guide_weight_scheduler · COMBO<br/>guide_end_step · INT"] -->|必填| N
-    B["model · MODEL<br/>positive_inpaint · CONDITIONING<br/>negative · CONDITIONING<br/>latent_image · LATENT<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["model · MODEL<br/>positive · CONDITIONING<br/>negative · CONDITIONING<br/>latent · LATENT<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Legacy2_ClownInpaintSimple · 接线图](art/node-069.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -383,15 +295,7 @@ flowchart LR
 
 工作流标识 `ClownsharKSamplerAutomation`　·　菜单 `RES4LYF/legacy/sampler_extensions`
 
-```mermaid
-flowchart LR
-    N["Legacy2_ClownsharKSamplerAutomation"]
-    B["etas · SIGMAS<br/>s_noises · SIGMAS<br/>unsample_resample_scales · SIGMAS"] -->|可选| N
-    N -->|输出| Z["automation · AUTOMATION"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Legacy2_ClownsharKSamplerAutomation · 接线图](art/node-070.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

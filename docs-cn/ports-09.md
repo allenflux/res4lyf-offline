@@ -21,17 +21,7 @@
 
 工作流标识 `ClownsharKSampler`　·　菜单 `RES4LYF/legacy/samplers`
 
-```mermaid
-flowchart LR
-    N["Legacy2_ClownsharKSampler"]
-    A["model · MODEL<br/>noise_type_init · COMBO<br/>noise_type_sde · COMBO<br/>noise_mode_sde · COMBO<br/>另有 12 项"] -->|必填| N
-    B["positive · CONDITIONING<br/>negative · CONDITIONING<br/>sigmas · SIGMAS<br/>latent_image · LATENT<br/>另有 3 项"] -->|可选| N
-    N -->|输出| Z["output · LATENT<br/>denoised · LATENT<br/>sde_noise · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Legacy2_ClownsharKSampler · 接线图](art/node-081.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -68,17 +58,7 @@ flowchart LR
 
 工作流标识 `Legacy_ClownSampler`　·　菜单 `RES4LYF/legacy/samplers`
 
-```mermaid
-flowchart LR
-    N["Legacy_ClownSampler"]
-    A["eta · FLOAT<br/>eta_var · FLOAT<br/>s_noise · FLOAT<br/>d_noise · FLOAT<br/>另有 13 项"] -->|必填| N
-    B["latent_guide · LATENT<br/>latent_guide_inv · LATENT<br/>latent_guide_mask · MASK<br/>latent_guide_weights · SIGMAS<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["SAMPLER"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Legacy_ClownSampler · 接线图](art/node-082.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -112,17 +92,7 @@ flowchart LR
 
 工作流标识 `Legacy_ClownsharKSampler`　·　菜单 `RES4LYF/legacy/samplers`
 
-```mermaid
-flowchart LR
-    N["Legacy_ClownsharKSampler"]
-    A["model · MODEL<br/>noise_type_init · COMBO<br/>noise_type_sde · COMBO<br/>noise_mode_sde · COMBO<br/>另有 14 项"] -->|必填| N
-    B["positive · CONDITIONING<br/>negative · CONDITIONING<br/>sigmas · SIGMAS<br/>latent_image · LATENT<br/>另有 2 项"] -->|可选| N
-    N -->|输出| Z["output · LATENT<br/>denoised · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Legacy_ClownsharKSampler · 接线图](art/node-083.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -159,17 +129,7 @@ flowchart LR
 
 工作流标识 `Legacy_ClownsharKSamplerGuides`　·　菜单 `RES4LYF/legacy/samplers`
 
-```mermaid
-flowchart LR
-    N["Legacy_ClownsharKSamplerGuides"]
-    A["guide_mode · COMBO<br/>latent_guide_weight · FLOAT<br/>scheduler · COMBO<br/>steps · INT<br/>另有 2 项"] -->|必填| N
-    B["latent_guide · LATENT<br/>latent_guide_inv · LATENT<br/>latent_guide_mask · MASK<br/>latent_guide_weights · SIGMAS"] -->|可选| N
-    N -->|输出| Z["GUIDES"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Legacy_ClownsharKSamplerGuides · 接线图](art/node-084.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -191,17 +151,7 @@ flowchart LR
 
 工作流标识 `Legacy_SharkSampler`　·　菜单 `RES4LYF/legacy/samplers`
 
-```mermaid
-flowchart LR
-    N["Legacy_SharkSampler"]
-    A["model · MODEL<br/>add_noise · BOOLEAN<br/>noise_normalize · BOOLEAN<br/>noise_stdev · FLOAT<br/>另有 16 项"] -->|必填| N
-    B["sigmas · SIGMAS<br/>latent_noise · LATENT<br/>latent_noise_match · LATENT"] -->|可选| N
-    N -->|输出| Z["output · LATENT<br/>denoised · LATENT<br/>output_fp64 · LATENT<br/>denoised_fp64 · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Legacy_SharkSampler · 接线图](art/node-085.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -239,17 +189,7 @@ flowchart LR
 
 工作流标识 `UltraSharkSampler`　·　菜单 `RES4LYF/legacy/samplers/UltraCascade`
 
-```mermaid
-flowchart LR
-    N["Legacy2_UltraSharkSampler"]
-    A["model · MODEL<br/>add_noise · BOOLEAN<br/>normalize_noise · BOOLEAN<br/>noise_type · COMBO<br/>另有 11 项"] -->|必填| N
-    B["guide · LATENT<br/>guide_weights · SIGMAS"] -->|可选| N
-    N -->|输出| Z["output · LATENT<br/>denoised_output · LATENT<br/>latent_batch · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Legacy2_UltraSharkSampler · 接线图](art/node-086.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -280,17 +220,7 @@ flowchart LR
 
 工作流标识 `UltraSharkSampler Tiled`　·　菜单 `RES4LYF/legacy/samplers/ultracascade`
 
-```mermaid
-flowchart LR
-    N["UltraSharkSampler Tiled"]
-    A["add_noise · BOOLEAN<br/>noise_is_latent · BOOLEAN<br/>noise_type · COMBO<br/>alpha · FLOAT<br/>另有 18 项"] -->|必填| N
-    B["latent_noise · LATENT<br/>guide · LATENT<br/>guide_weights · SIGMAS<br/>image_cv · IMAGE"] -->|可选| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![UltraSharkSampler Tiled · 接线图](art/node-087.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -328,15 +258,7 @@ flowchart LR
 
 工作流标识 `ClownModelLoader`　·　菜单 `RES4LYF/loaders`
 
-```mermaid
-flowchart LR
-    N["ClownModelLoader"]
-    A["model_name · COMBO<br/>weight_dtype · COMBO<br/>clip_name1_opt · COMBO<br/>clip_name2_opt · COMBO<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL<br/>clip · CLIP<br/>vae · VAE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownModelLoader · 接线图](art/node-088.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -358,15 +280,7 @@ flowchart LR
 
 工作流标识 `FluxLoader`　·　菜单 `RES4LYF/loaders`
 
-```mermaid
-flowchart LR
-    N["FluxLoader"]
-    A["model_name · COMBO<br/>weight_dtype · COMBO<br/>clip_name1 · COMBO<br/>clip_name2_opt · COMBO<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL<br/>clip · CLIP<br/>vae · VAE<br/>clip_vision · CLIP_VISION<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![FluxLoader · 接线图](art/node-089.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -389,15 +303,7 @@ flowchart LR
 
 工作流标识 `SD35Loader`　·　菜单 `RES4LYF/loaders`
 
-```mermaid
-flowchart LR
-    N["SD35Loader"]
-    A["model_name · COMBO<br/>weight_dtype · COMBO<br/>clip_name1 · COMBO<br/>clip_name2_opt · COMBO<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL<br/>clip · CLIP<br/>vae · VAE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SD35Loader · 接线图](art/node-090.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

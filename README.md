@@ -1,25 +1,20 @@
-# RES4LYF
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="RES4LYF · 组合采样器、噪声与参考图引导"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/175-res4lyf-boundary-crop.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
 
 将采样算法、噪声构造和参考图引导拆成可组合的组件。可以固定种子和模型，逐项更换采样器、频率分离或风格引导设置，观察图像结构与纹理的变化。
 
-[节点索引](#catalog)　·　[示例工作流 ↗](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/175-res4lyf-boundary-crop.json)　·　[打包说明](PACKAGING.md)　·　[许可协议](LICENSE)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["固定模型和随机种子"] --> B["选择噪声类型"] --> C["更换采样算法"] --> D["对照纹理与轮廓"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![固定模型和随机种子 → 选择噪声类型 → 更换采样算法 → 对照纹理与轮廓](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **1.1.4**　·　**300** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install res4lyf-offline@1.1.4 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install res4lyf-offline@1.1.4 --mode local --no-deps --exit-on-fail
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -335,6 +330,10 @@ comfy node install res4lyf-offline@1.1.4 --mode local --no-deps --exit-on-fail
 | [Mask Bounding Box Aspect Ratio](docs-cn/ports-30.md#node-298) | `Mask Bounding Box Aspect Ratio` | 4 / 2 | `IMAGE` · `MASK` · `INT` |
 | [Mask Sketch](docs-cn/ports-30.md#node-299) | `Mask Sketch` | 1 / 0 | `IMAGE` · `MASK` |
 | [Latent Upscale State Info](docs-cn/ports-30.md#node-300) | `Latent Upscale State Info` | 3 / 0 | `LATENT` |
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 

@@ -21,15 +21,7 @@
 
 工作流标识 `ReSD35PatcherAdvanced`　·　菜单 `RES4LYF/model_patches`
 
-```mermaid
-flowchart LR
-    N["ReSD35PatcherAdvanced"]
-    A["model · MODEL<br/>joint_blocks · STRING<br/>style_dtype · COMBO<br/>enable · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ReSD35PatcherAdvanced · 接线图](art/node-121.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -45,15 +37,7 @@ flowchart LR
 
 工作流标识 `ReSDPatcher`　·　菜单 `RES4LYF/model_patches`
 
-```mermaid
-flowchart LR
-    N["ReSDPatcher"]
-    A["model · MODEL<br/>style_dtype · COMBO<br/>enable · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ReSDPatcher · 接线图](art/node-122.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -68,15 +52,7 @@ flowchart LR
 
 工作流标识 `ReWanPatcher`　·　菜单 `RES4LYF/model_patches`
 
-```mermaid
-flowchart LR
-    N["ReWanPatcher"]
-    A["model · MODEL<br/>enable · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ReWanPatcher · 接线图](art/node-123.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -90,15 +66,7 @@ flowchart LR
 
 工作流标识 `ReWanPatcherAdvanced`　·　菜单 `RES4LYF/model_patches`
 
-```mermaid
-flowchart LR
-    N["ReWanPatcherAdvanced"]
-    A["model · MODEL<br/>self_attn_blocks · STRING<br/>cross_attn_blocks · STRING<br/>enable · BOOLEAN<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ReWanPatcherAdvanced · 接线图](art/node-124.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -116,15 +84,7 @@ flowchart LR
 
 工作流标识 `TorchCompileModelAura`　·　菜单 `RES4LYF/model_patches`
 
-```mermaid
-flowchart LR
-    N["TorchCompileModelAura"]
-    A["model · MODEL<br/>backend · COMBO<br/>fullgraph · BOOLEAN<br/>mode · COMBO<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TorchCompileModelAura · 接线图](art/node-125.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -142,15 +102,7 @@ flowchart LR
 
 工作流标识 `TorchCompileModelFluxAdv`　·　菜单 `RES4LYF/model_patches`
 
-```mermaid
-flowchart LR
-    N["TorchCompileModelFluxAdv"]
-    A["model · MODEL<br/>backend · COMBO<br/>fullgraph · BOOLEAN<br/>mode · COMBO<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TorchCompileModelFluxAdv · 接线图](art/node-126.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -169,15 +121,7 @@ flowchart LR
 
 工作流标识 `TorchCompileModels`　·　菜单 `RES4LYF/model_patches`
 
-```mermaid
-flowchart LR
-    N["TorchCompileModels"]
-    A["model · MODEL<br/>backend · COMBO<br/>fullgraph · BOOLEAN<br/>mode · COMBO<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TorchCompileModels · 接线图](art/node-127.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -196,15 +140,7 @@ flowchart LR
 
 工作流标识 `TorchCompileModelSD35`　·　菜单 `RES4LYF/model_patches`
 
-```mermaid
-flowchart LR
-    N["TorchCompileModelSD35"]
-    A["model · MODEL<br/>backend · COMBO<br/>fullgraph · BOOLEAN<br/>mode · COMBO<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TorchCompileModelSD35 · 接线图](art/node-128.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -222,15 +158,7 @@ flowchart LR
 
 工作流标识 `ModelSamplingAdvanced`　·　菜单 `RES4LYF/model_shift`
 
-```mermaid
-flowchart LR
-    N["ModelSamplingAdvanced"]
-    A["model · MODEL<br/>scaling · COMBO<br/>shift · FLOAT"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ModelSamplingAdvanced · 接线图](art/node-129.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -245,15 +173,7 @@ flowchart LR
 
 工作流标识 `ModelSamplingAdvancedResolution`　·　菜单 `RES4LYF/model_shift`
 
-```mermaid
-flowchart LR
-    N["ModelSamplingAdvancedResolution"]
-    A["model · MODEL<br/>scaling · COMBO<br/>max_shift · FLOAT<br/>base_shift · FLOAT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ModelSamplingAdvancedResolution · 接线图](art/node-130.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

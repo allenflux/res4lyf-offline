@@ -21,15 +21,7 @@
 
 工作流标识 `CLIPTextEncodeFluxUnguided`　·　菜单 `RES4LYF/conditioning`
 
-```mermaid
-flowchart LR
-    N["CLIPTextEncodeFluxUnguided"]
-    A["clip · CLIP<br/>clip_l · STRING<br/>t5xxl · STRING"] -->|必填| N
-    N -->|输出| Z["conditioning · CONDITIONING<br/>clip_l_end · INT<br/>t5xxl_end · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![CLIPTextEncodeFluxUnguided · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -46,17 +38,7 @@ flowchart LR
 
 工作流标识 `ClownRegionalConditioning`　·　菜单 `RES4LYF/conditioning`
 
-```mermaid
-flowchart LR
-    N["ClownRegionalConditioning"]
-    A["spineless · BOOLEAN<br/>edge_width · INT"] -->|必填| N
-    B["cond_regions · COND_REGIONS<br/>conditioning · CONDITIONING<br/>mask · MASK"] -->|可选| N
-    N -->|输出| Z["cond_regions · COND_REGIONS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownRegionalConditioning · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -73,17 +55,7 @@ flowchart LR
 
 工作流标识 `ClownRegionalConditioning2`　·　菜单 `RES4LYF/conditioning`
 
-```mermaid
-flowchart LR
-    N["ClownRegionalConditioning2"]
-    A["weight · FLOAT<br/>region_bleed · FLOAT<br/>region_bleed_start_step · INT<br/>weight_scheduler · COMBO<br/>另有 5 项"] -->|必填| N
-    B["conditioning_masked · CONDITIONING<br/>conditioning_unmasked · CONDITIONING<br/>mask · MASK<br/>weights · SIGMAS<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownRegionalConditioning2 · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -109,17 +81,7 @@ flowchart LR
 
 工作流标识 `ClownRegionalConditioning3`　·　菜单 `RES4LYF/conditioning`
 
-```mermaid
-flowchart LR
-    N["ClownRegionalConditioning3"]
-    A["weight · FLOAT<br/>region_bleed · FLOAT<br/>region_bleed_start_step · INT<br/>weight_scheduler · COMBO<br/>另有 5 项"] -->|必填| N
-    B["conditioning_A · CONDITIONING<br/>conditioning_B · CONDITIONING<br/>conditioning_unmasked · CONDITIONING<br/>mask_A · MASK<br/>另有 3 项"] -->|可选| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownRegionalConditioning3 · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -147,17 +109,7 @@ flowchart LR
 
 工作流标识 `ClownRegionalConditioning_AB`　·　菜单 `RES4LYF/conditioning`
 
-```mermaid
-flowchart LR
-    N["ClownRegionalConditioning_AB"]
-    A["weight · FLOAT<br/>region_bleed · FLOAT<br/>region_bleed_start_step · INT<br/>weight_scheduler · COMBO<br/>另有 5 项"] -->|必填| N
-    B["conditioning_A · CONDITIONING<br/>conditioning_B · CONDITIONING<br/>mask_A · MASK<br/>mask_B · MASK<br/>另有 2 项"] -->|可选| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownRegionalConditioning_AB · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -184,17 +136,7 @@ flowchart LR
 
 工作流标识 `ClownRegionalConditioning_ABC`　·　菜单 `RES4LYF/conditioning`
 
-```mermaid
-flowchart LR
-    N["ClownRegionalConditioning_ABC"]
-    A["weight · FLOAT<br/>region_bleed · FLOAT<br/>region_bleed_start_step · INT<br/>weight_scheduler · COMBO<br/>另有 5 项"] -->|必填| N
-    B["conditioning_A · CONDITIONING<br/>conditioning_B · CONDITIONING<br/>conditioning_C · CONDITIONING<br/>mask_A · MASK<br/>另有 4 项"] -->|可选| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownRegionalConditioning_ABC · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -223,17 +165,7 @@ flowchart LR
 
 工作流标识 `ClownRegionalConditionings`　·　菜单 `RES4LYF/conditioning`
 
-```mermaid
-flowchart LR
-    N["ClownRegionalConditionings"]
-    A["weight · FLOAT<br/>region_bleed · FLOAT<br/>region_bleed_start_step · INT<br/>weight_scheduler · COMBO<br/>另有 4 项"] -->|必填| N
-    B["cond_regions · COND_REGIONS<br/>weights · SIGMAS<br/>region_bleeds · SIGMAS"] -->|可选| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownRegionalConditionings · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -256,15 +188,7 @@ flowchart LR
 
 工作流标识 `RES4LYFConditioningMultiply`　·　菜单 `RES4LYF/conditioning`
 
-```mermaid
-flowchart LR
-    N["Conditioning Multiply (RES4LYF)"]
-    A["conditioning · CONDITIONING<br/>multiplier · FLOAT"] -->|必填| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Conditioning Multiply (RES4LYF) · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -278,15 +202,7 @@ flowchart LR
 
 工作流标识 `ConditioningAdd`　·　菜单 `RES4LYF/conditioning`
 
-```mermaid
-flowchart LR
-    N["ConditioningAdd"]
-    A["conditioning_1 · CONDITIONING<br/>conditioning_2 · CONDITIONING<br/>multiplier · FLOAT"] -->|必填| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ConditioningAdd · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -301,15 +217,7 @@ flowchart LR
 
 工作流标识 `ConditioningAverageScheduler`　·　菜单 `RES4LYF/conditioning`
 
-```mermaid
-flowchart LR
-    N["ConditioningAverageScheduler"]
-    A["conditioning_0 · CONDITIONING<br/>conditioning_1 · CONDITIONING<br/>ratio · SIGMAS"] -->|必填| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ConditioningAverageScheduler · 接线图](art/node-010.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

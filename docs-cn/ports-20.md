@@ -21,17 +21,7 @@
 
 工作流标识 `SharkOptions_GuiderInput`　·　菜单 `RES4LYF/sampler_options`
 
-```mermaid
-flowchart LR
-    N["SharkOptions Guider Input"]
-    A["guider · GUIDER"] -->|必填| N
-    B["options · OPTIONS"] -->|可选| N
-    N -->|输出| Z["options · OPTIONS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SharkOptions Guider Input · 接线图](art/node-191.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -45,17 +35,7 @@ flowchart LR
 
 工作流标识 `SharkOptions_StartStep_Beta`　·　菜单 `RES4LYF/sampler_options`
 
-```mermaid
-flowchart LR
-    N["SharkOptions Start Step"]
-    A["start_at_step · INT"] -->|必填| N
-    B["options · OPTIONS"] -->|可选| N
-    N -->|输出| Z["options · OPTIONS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SharkOptions Start Step · 接线图](art/node-192.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -69,17 +49,7 @@ flowchart LR
 
 工作流标识 `SharkOptions_UltraCascade_Latent_Beta`　·　菜单 `RES4LYF/sampler_options`
 
-```mermaid
-flowchart LR
-    N["SharkOptions UltraCascade Latent"]
-    A["width · INT<br/>height · INT"] -->|必填| N
-    B["options · OPTIONS"] -->|可选| N
-    N -->|输出| Z["options · OPTIONS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SharkOptions UltraCascade Latent · 接线图](art/node-193.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -94,17 +64,7 @@ flowchart LR
 
 工作流标识 `BongSampler`　·　菜单 `RES4LYF/samplers`
 
-```mermaid
-flowchart LR
-    N["BongSampler"]
-    A["model · MODEL<br/>seed · INT<br/>steps · INT<br/>cfg · FLOAT<br/>另有 3 项"] -->|必填| N
-    B["positive · CONDITIONING<br/>negative · CONDITIONING<br/>latent_image · LATENT"] -->|可选| N
-    N -->|输出| Z["output · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![BongSampler · 接线图](art/node-194.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -126,17 +86,7 @@ flowchart LR
 
 工作流标识 `ClownSampler_Beta`　·　菜单 `RES4LYF/samplers`
 
-```mermaid
-flowchart LR
-    N["ClownSampler"]
-    A["eta · FLOAT<br/>sampler_name · COMBO<br/>seed · INT<br/>bongmath · BOOLEAN"] -->|必填| N
-    B["guides · GUIDES<br/>options_group · COMFY_AUTOGROW_V3"] -->|可选| N
-    N -->|输出| Z["sampler · SAMPLER"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownSampler · 接线图](art/node-195.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -154,17 +104,7 @@ flowchart LR
 
 工作流标识 `ClownSamplerAdvanced_Beta`　·　菜单 `RES4LYF/samplers`
 
-```mermaid
-flowchart LR
-    N["ClownSamplerAdvanced"]
-    A["noise_type_sde · COMBO<br/>noise_type_sde_substep · COMBO<br/>noise_mode_sde · COMBO<br/>noise_mode_sde_substep · COMBO<br/>另有 21 项"] -->|必填| N
-    B["guides · GUIDES<br/>automation · AUTOMATION<br/>extra_options · STRING<br/>options_group · COMFY_AUTOGROW_V3"] -->|可选| N
-    N -->|输出| Z["sampler · SAMPLER"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownSamplerAdvanced · 接线图](art/node-196.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -205,17 +145,7 @@ flowchart LR
 
 工作流标识 `ClownsharkChainsampler_Beta`　·　菜单 `RES4LYF/samplers`
 
-```mermaid
-flowchart LR
-    N["ClownsharkChainsampler"]
-    A["eta · FLOAT<br/>sampler_name · COMBO<br/>steps_to_run · INT<br/>cfg · FLOAT<br/>另有 2 项"] -->|必填| N
-    B["model · MODEL<br/>positive · CONDITIONING<br/>negative · CONDITIONING<br/>sigmas · SIGMAS<br/>另有 3 项"] -->|可选| N
-    N -->|输出| Z["output · LATENT<br/>denoised · LATENT<br/>options · OPTIONS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownsharkChainsampler · 接线图](art/node-197.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -242,17 +172,7 @@ flowchart LR
 
 工作流标识 `ClownsharKSampler_Beta`　·　菜单 `RES4LYF/samplers`
 
-```mermaid
-flowchart LR
-    N["ClownsharKSampler"]
-    A["eta · FLOAT<br/>sampler_name · COMBO<br/>scheduler · COMBO<br/>steps · INT<br/>另有 6 项"] -->|必填| N
-    B["model · MODEL<br/>positive · CONDITIONING<br/>negative · CONDITIONING<br/>latent_image · LATENT<br/>另有 3 项"] -->|可选| N
-    N -->|输出| Z["output · LATENT<br/>denoised · LATENT<br/>options · OPTIONS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ClownsharKSampler · 接线图](art/node-198.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -283,17 +203,7 @@ flowchart LR
 
 工作流标识 `SharkChainsampler_Beta`　·　菜单 `RES4LYF/samplers`
 
-```mermaid
-flowchart LR
-    N["SharkChainsampler"]
-    A["steps_to_run · INT<br/>cfg · FLOAT<br/>sampler_mode · COMBO"] -->|必填| N
-    B["model · MODEL<br/>positive · CONDITIONING<br/>negative · CONDITIONING<br/>sampler · SAMPLER<br/>另有 3 项"] -->|可选| N
-    N -->|输出| Z["output · LATENT<br/>denoised · LATENT<br/>options · OPTIONS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SharkChainsampler · 接线图](art/node-199.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -317,17 +227,7 @@ flowchart LR
 
 工作流标识 `SharkSampler_Beta`　·　菜单 `RES4LYF/samplers`
 
-```mermaid
-flowchart LR
-    N["SharkSampler"]
-    A["scheduler · COMBO<br/>steps · INT<br/>steps_to_run · INT<br/>denoise · FLOAT<br/>另有 3 项"] -->|必填| N
-    B["model · MODEL<br/>positive · CONDITIONING<br/>negative · CONDITIONING<br/>sampler · SAMPLER<br/>另有 3 项"] -->|可选| N
-    N -->|输出| Z["output · LATENT<br/>denoised · LATENT<br/>options · OPTIONS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SharkSampler · 接线图](art/node-200.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

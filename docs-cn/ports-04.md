@@ -21,15 +21,7 @@
 
 工作流标识 `Image Median Blur`　·　菜单 `RES4LYF/images`
 
-```mermaid
-flowchart LR
-    N["Image Median Blur"]
-    A["images · IMAGE<br/>size · INT"] -->|必填| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Median Blur · 接线图](art/node-031.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -43,15 +35,7 @@ flowchart LR
 
 工作流标识 `Image Pair Split`　·　菜单 `RES4LYF/images`
 
-```mermaid
-flowchart LR
-    N["Image Pair Split"]
-    A["img_pair · IMAGE"] -->|必填| N
-    N -->|输出| Z["img_0 · IMAGE<br/>img_1 · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Pair Split · 接线图](art/node-032.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -65,15 +49,7 @@ flowchart LR
 
 工作流标识 `Image Repeat Tile To Size`　·　菜单 `RES4LYF/images`
 
-```mermaid
-flowchart LR
-    N["Image Repeat Tile To Size"]
-    A["image · IMAGE<br/>width · INT<br/>height · INT<br/>crop · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Repeat Tile To Size · 接线图](art/node-033.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -89,15 +65,7 @@ flowchart LR
 
 工作流标识 `Image Sharpen FS`　·　菜单 `RES4LYF/images`
 
-```mermaid
-flowchart LR
-    N["Image Sharpen FS"]
-    A["images · IMAGE<br/>method · COMBO<br/>type · COMBO<br/>intensity · INT"] -->|必填| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Sharpen FS · 接线图](art/node-034.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -113,15 +81,7 @@ flowchart LR
 
 工作流标识 `Masks From Color Swatches`　·　菜单 `RES4LYF/images`
 
-```mermaid
-flowchart LR
-    N["Masks From Color Swatches"]
-    A["image_color_mask · IMAGE<br/>color_swatches · COLOR_SWATCHES"] -->|必填| N
-    N -->|输出| Z["masks · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Masks From Color Swatches · 接线图](art/node-035.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -135,15 +95,7 @@ flowchart LR
 
 工作流标识 `Masks From Colors`　·　菜单 `RES4LYF/images`
 
-```mermaid
-flowchart LR
-    N["Masks From Colors"]
-    A["image_color_swatches · IMAGE<br/>image_color_mask · IMAGE"] -->|必填| N
-    N -->|输出| Z["masks · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Masks From Colors · 接线图](art/node-036.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -157,15 +109,7 @@ flowchart LR
 
 工作流标识 `SetImageSize`　·　菜单 `RES4LYF/images`
 
-```mermaid
-flowchart LR
-    N["SetImageSize"]
-    A["width · INT<br/>height · INT"] -->|必填| N
-    N -->|输出| Z["width · INT<br/>height · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SetImageSize · 接线图](art/node-037.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -180,15 +124,7 @@ flowchart LR
 
 工作流标识 `SetImageSizeWithScale`　·　菜单 `RES4LYF/images`
 
-```mermaid
-flowchart LR
-    N["SetImageSizeWithScale"]
-    A["width · INT<br/>height · INT<br/>scale_by · FLOAT"] -->|必填| N
-    N -->|输出| Z["width · INT<br/>height · INT<br/>width_scaled · INT<br/>height_scaled · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SetImageSizeWithScale · 接线图](art/node-038.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -206,15 +142,7 @@ flowchart LR
 
 工作流标识 `EmptyLatentImage64`　·　菜单 `RES4LYF/latents`
 
-```mermaid
-flowchart LR
-    N["EmptyLatentImage64"]
-    A["width · INT<br/>height · INT<br/>batch_size · INT"] -->|必填| N
-    N -->|输出| Z["latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EmptyLatentImage64 · 接线图](art/node-039.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -229,15 +157,7 @@ flowchart LR
 
 工作流标识 `EmptyLatentImageCustom`　·　菜单 `RES4LYF/latents`
 
-```mermaid
-flowchart LR
-    N["EmptyLatentImageCustom"]
-    A["width · INT<br/>height · INT<br/>batch_size · INT<br/>channels · COMBO<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EmptyLatentImageCustom · 接线图](art/node-040.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

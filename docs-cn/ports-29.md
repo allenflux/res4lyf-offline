@@ -21,15 +21,7 @@
 
 工作流标识 `TextBox1`　·　菜单 `RES4LYF/text`
 
-```mermaid
-flowchart LR
-    N["TextBox1"]
-    A["text1 · STRING"] -->|必填| N
-    N -->|输出| Z["text1 · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TextBox1 · 接线图](art/node-281.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -42,15 +34,7 @@ flowchart LR
 
 工作流标识 `TextBox2`　·　菜单 `RES4LYF/text`
 
-```mermaid
-flowchart LR
-    N["TextBox2"]
-    A["text1 · STRING<br/>text2 · STRING"] -->|必填| N
-    N -->|输出| Z["text1 · STRING<br/>text2 · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TextBox2 · 接线图](art/node-282.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -65,15 +49,7 @@ flowchart LR
 
 工作流标识 `TextBox3`　·　菜单 `RES4LYF/text`
 
-```mermaid
-flowchart LR
-    N["TextBox3"]
-    A["text1 · STRING<br/>text2 · STRING<br/>text3 · STRING"] -->|必填| N
-    N -->|输出| Z["text1 · STRING<br/>text2 · STRING<br/>text3 · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TextBox3 · 接线图](art/node-283.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -90,17 +66,7 @@ flowchart LR
 
 工作流标识 `TextBoxConcatenate`　·　菜单 `RES4LYF/text`
 
-```mermaid
-flowchart LR
-    N["TextBoxConcatenate"]
-    A["text · STRING"] -->|必填| N
-    B["text_external · STRING<br/>separator · STRING<br/>mode · COMBO"] -->|可选| N
-    N -->|输出| Z["text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TextBoxConcatenate · 接线图](art/node-284.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -116,15 +82,7 @@ flowchart LR
 
 工作流标识 `TextConcatenate`　·　菜单 `RES4LYF/text`
 
-```mermaid
-flowchart LR
-    N["TextConcatenate"]
-    B["text_1 · STRING<br/>text_2 · STRING<br/>separator · STRING"] -->|可选| N
-    N -->|输出| Z["text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TextConcatenate · 接线图](art/node-285.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -139,15 +97,7 @@ flowchart LR
 
 工作流标识 `TextLoadFile`　·　菜单 `RES4LYF/text`
 
-```mermaid
-flowchart LR
-    N["TextLoadFile"]
-    A["text_file · COMBO"] -->|必填| N
-    N -->|输出| Z["text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TextLoadFile · 接线图](art/node-286.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -160,15 +110,7 @@ flowchart LR
 
 工作流标识 `TextShuffle`　·　菜单 `RES4LYF/text`
 
-```mermaid
-flowchart LR
-    N["TextShuffle"]
-    A["text · STRING<br/>separator · STRING<br/>seed · INT"] -->|必填| N
-    N -->|输出| Z["shuffled_text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TextShuffle · 接线图](art/node-287.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -183,17 +125,7 @@ flowchart LR
 
 工作流标识 `TextShuffleAndTruncate`　·　菜单 `RES4LYF/text`
 
-```mermaid
-flowchart LR
-    N["TextShuffleAndTruncate"]
-    A["text · STRING<br/>separator · STRING<br/>truncate_words_to · INT<br/>truncate_tokens_to · INT<br/>另有 1 项"] -->|必填| N
-    B["clip · CLIP"] -->|可选| N
-    N -->|输出| Z["shuffled_text · STRING<br/>text_words · STRING<br/>text_clip_l · STRING<br/>text_clip_g · STRING<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TextShuffleAndTruncate · 接线图](art/node-288.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -215,17 +147,7 @@ flowchart LR
 
 工作流标识 `TextTruncateTokens`　·　菜单 `RES4LYF/text`
 
-```mermaid
-flowchart LR
-    N["TextTruncateTokens"]
-    A["text · STRING<br/>truncate_words_to · INT<br/>truncate_clip_l_to · INT<br/>truncate_clip_g_to · INT<br/>另有 1 项"] -->|必填| N
-    B["clip · CLIP"] -->|可选| N
-    N -->|输出| Z["text_words · STRING<br/>text_clip_l · STRING<br/>text_clip_g · STRING<br/>text_t5 · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TextTruncateTokens · 接线图](art/node-289.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -246,15 +168,7 @@ flowchart LR
 
 工作流标识 `Base64ToConditioning`　·　菜单 `RES4LYF/utilities`
 
-```mermaid
-flowchart LR
-    N["Base64ToConditioning"]
-    A["data · STRING"] -->|必填| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Base64ToConditioning · 接线图](art/node-290.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
