@@ -68,7 +68,8 @@ async def copy_response(url, stream, update_callback, session):
         if remaining <= 0:
             raise TimeoutError("Download deadline exceeded")
         timeout = aiohttp.ClientTimeout(total=remaining, connect=15, sock_read=30)
-        async with session.get(target, timeout=timeout, allow_redirects=False) as response:
+        async with session.get(target, timeout=timeout, allow_redirects=False,
+                               headers={"Accept-Encoding": "identity"}) as response:
             if response.status in {301, 302, 303, 307, 308}:
                 location = response.headers.get("Location")
                 if not location or hop == MAX_REDIRECTS:
@@ -78,23 +79,34 @@ async def copy_response(url, stream, update_callback, session):
                     raise ValueError("HTTPS downgrade refused")
                 target = next_url
                 continue
-            if not 200 <= response.status < 300:
+            if response.status != 200:
                 response.raise_for_status()
-                raise ValueError("Expected a successful HTTP response")
+                raise ValueError("Expected HTTP 200 for a complete model download")
+            if "Content-Range" in response.headers:
+                raise ValueError("Partial model response")
+            if response.headers.get("Content-Encoding", "identity").lower() != "identity":
+                raise ValueError("Expected an unencoded model response")
             size = response.content_length
             if size and size > MAX_BYTES:
                 raise ValueError("Download exceeds byte limit")
-            total = percent = 0
+            total = 0
+            reported = 0.0
             async for chunk in response.content.iter_chunked(65536):
                 total += len(chunk)
                 if total > MAX_BYTES:
                     raise ValueError("Download exceeds byte limit")
                 if time.monotonic() > deadline:
                     raise TimeoutError("Download deadline exceeded")
+                if size is not None and total > size:
+                    raise ValueError("Model exceeds the declared length")
                 stream.write(chunk)
                 if update_callback and size:
-                    current = min(100, round(total * 100 / size))
-                    if current > percent:
-                        percent = current
-                        await update_callback(percent)
+                    fraction = round(total / size, 2)
+                    if reported < fraction < 1.0:
+                        await update_callback(fraction)
+                        reported = fraction
+            if total == 0 or (size is not None and total != size):
+                raise ValueError("Empty or incomplete model download")
+            if update_callback and size:
+                await update_callback(1.0)
             return
