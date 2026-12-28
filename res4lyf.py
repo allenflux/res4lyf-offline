@@ -371,53 +371,41 @@ def get_async_loop():
 
 
 def get_http_session():
+    from ._download import connector_for
+
     loop = get_async_loop()
-    return aiohttp.ClientSession(loop=loop, timeout=aiohttp.ClientTimeout(total=300, connect=15, sock_read=30))
+    connector = connector_for(loop)
+    return aiohttp.ClientSession(
+        loop=loop, connector=connector, trust_env=False,
+        timeout=aiohttp.ClientTimeout(total=300, connect=15, sock_read=30),
+    )
 
 
 async def download(url, stream, update_callback=None, session=None):
-    close_session = False
+    from ._download import copy_response
+
     if session is None:
-        close_session = True
-        session = get_http_session()
-    import time as _time
-    _max_bytes = 1024 * 1024 * 1024
-    _deadline = _time.monotonic() + 300.0
-    try:
-        async with session.get(url, timeout=aiohttp.ClientTimeout(total=300, connect=15, sock_read=30)) as response:
-            response.raise_for_status()
-            size = int(response.headers.get('content-length', 0)) or None
-            if size is not None and size > _max_bytes:
-                raise ValueError(f"Download exceeds {_max_bytes} byte limit.")
-            _downloaded = 0
-            with tqdm(
-                unit='B', unit_scale=True, miniters=1, desc=url.split('/')[-1], total=size,
-            ) as progressbar:
-                perc = 0
-                async for chunk in response.content.iter_chunked(65536):
-                    if _time.monotonic() > _deadline:
-                        raise TimeoutError("Download exceeded 300s wall-clock deadline.")
-                    _downloaded += len(chunk)
-                    if _downloaded > _max_bytes:
-                        raise ValueError(f"Download exceeds {_max_bytes} byte limit.")
-                    stream.write(chunk)
-                    progressbar.update(len(chunk))
-                    if update_callback is not None and progressbar.total is not None and progressbar.total != 0:
-                        last = perc
-                        perc = round(progressbar.n / progressbar.total, 2)
-                        if perc != last:
-                            last = perc
-                            await update_callback(perc)
-    finally:
-        if close_session and session is not None:
-            await session.close()
+        async with get_http_session() as client:
+            await copy_response(url, stream, update_callback, client)
+    else:
+        await copy_response(url, stream, update_callback, session)
 
 
 async def download_to_file(url, destination, update_callback=None, is_ext_subpath=True, session=None):
+    import tempfile
+
     if is_ext_subpath:
         destination = get_ext_dir(destination)
-    with open(destination, mode='wb') as f:
-        download(url, f, update_callback, session)
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=os.path.dirname(os.path.abspath(destination)),
+                                         delete=False) as stream:
+            tmp = stream.name
+            await download(url, stream, update_callback, session)
+        os.replace(tmp, destination)
+    finally:
+        if tmp is not None and os.path.exists(tmp):
+            os.unlink(tmp)
 
 
 def wait_for_async(async_fn, loop=None):
