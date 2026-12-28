@@ -1,0 +1,2 @@
+内置 ConditioningMultiply 存在时保留原实现，RES4LYF 版本使用 RES4LYFConditioningMultiply。
+原始 SHA-256 234b1d4a9c43240af5d53ff0167eee8f3ca64c1be9e31f0d764f292036b55f31

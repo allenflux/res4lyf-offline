@@ -266,14 +266,9 @@ def get_extension_config(reload=False):
 
     if not os.path.exists(config_path):
         config = default_config
-        with open(config_path, "w") as f:
-            json.dump(config, f, indent=4)
     else:
         with open(config_path, "r") as f:
-            config = json.loads(f.read())
-        config = merge_default_config(config, default_config)
-        with open(config_path, "w") as f:
-            json.dump(config, f, indent=4)
+            config = merge_default_config(json.load(f), default_config)
 
     return config
 
@@ -377,7 +372,7 @@ def get_async_loop():
 
 def get_http_session():
     loop = get_async_loop()
-    return aiohttp.ClientSession(loop=loop)
+    return aiohttp.ClientSession(loop=loop, timeout=aiohttp.ClientTimeout(total=300, connect=15, sock_read=30))
 
 
 async def download(url, stream, update_callback=None, session=None):
@@ -385,15 +380,26 @@ async def download(url, stream, update_callback=None, session=None):
     if session is None:
         close_session = True
         session = get_http_session()
+    import time as _time
+    _max_bytes = 1024 * 1024 * 1024
+    _deadline = _time.monotonic() + 300.0
     try:
-        async with session.get(url) as response:
+        async with session.get(url, timeout=aiohttp.ClientTimeout(total=300, connect=15, sock_read=30)) as response:
+            response.raise_for_status()
             size = int(response.headers.get('content-length', 0)) or None
-
+            if size is not None and size > _max_bytes:
+                raise ValueError(f"Download exceeds {_max_bytes} byte limit.")
+            _downloaded = 0
             with tqdm(
                 unit='B', unit_scale=True, miniters=1, desc=url.split('/')[-1], total=size,
             ) as progressbar:
                 perc = 0
-                async for chunk in response.content.iter_chunked(2048):
+                async for chunk in response.content.iter_chunked(65536):
+                    if _time.monotonic() > _deadline:
+                        raise TimeoutError("Download exceeded 300s wall-clock deadline.")
+                    _downloaded += len(chunk)
+                    if _downloaded > _max_bytes:
+                        raise ValueError(f"Download exceeds {_max_bytes} byte limit.")
                     stream.write(chunk)
                     progressbar.update(len(chunk))
                     if update_callback is not None and progressbar.total is not None and progressbar.total != 0:

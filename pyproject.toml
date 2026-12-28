@@ -1,8 +1,8 @@
 [project]
+license = { file = "LICENSE" }
 name = "res4lyf-offline"
 description = "Offline-ready, memory-guarded repackaging of RES4LYF with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
-version = "1.1.1"
-license = { file = "LICENSE" }
+version = "1.1.5"
 dependencies = []
 
 [project.urls]
@@ -10,6 +10,6 @@ Repository = "https://github.com/allenflux/res4lyf-offline"
 Upstream = "https://github.com/ClownsharkBatwing/RES4LYF.git"
 
 [tool.comfy]
-PublisherId = "thirdparty"
+PublisherId = "allenflux"
 DisplayName = "RES4LYF (Offline)"
 Icon = ""

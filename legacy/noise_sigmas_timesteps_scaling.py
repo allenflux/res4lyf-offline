@@ -205,8 +205,9 @@ NOISE_MODE_NAMES = ["none",
 
 def get_res4lyf_half_step3(sigma, sigma_next, c2=0.5, c3=1.0, t_fn=None, sigma_fn=None, t_fn_formula="", sigma_fn_formula="", ):
 
-    t_fn_x     = eval(f"lambda sigma: {t_fn_formula}", {"torch": torch}) if t_fn_formula else t_fn
-    sigma_fn_x = eval(f"lambda t: {sigma_fn_formula}", {"torch": torch}) if sigma_fn_formula else sigma_fn
+    from .._safe_formula import compile_timestep_formula
+    t_fn_x     = compile_timestep_formula(t_fn_formula, "sigma") if t_fn_formula else t_fn
+    sigma_fn_x = compile_timestep_formula(sigma_fn_formula, "t") if sigma_fn_formula else sigma_fn
         
     t_x, t_next_x = t_fn_x(sigma), t_fn_x(sigma_next)
     h_x = t_next_x - t_x

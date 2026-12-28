@@ -23,7 +23,7 @@ from typing import Optional, Callable, Tuple, Dict, Any, Union, TYPE_CHECKING, T
 
 import numpy as np
 import kornia
-import cv2
+from ._offline_cv2 import cv2
 
 from PIL import Image, ImageFilter, ImageEnhance
 

@@ -28,9 +28,6 @@ import copy
 
 from io import BytesIO
 
-import matplotlib.pyplot as plt
-import matplotlib
-matplotlib.use('Agg')  # use the Agg backend for non-interactive rendering... prevent crashes by not using tkinter (which requires running in the main thread)
 from comfy.cli_args import args
 
 import comfy.samplers
@@ -139,19 +136,8 @@ class SigmasPreview(SaveImage):
     @staticmethod
     def tensor_to_graph_image(tensor, color='blue'):
         
-        plt.figure()
-        plt.plot(tensor.numpy(), marker='o', linestyle='-', color=color)
-        plt.title("Graph from Tensor")
-        plt.xlabel("Step Number")
-        plt.ylabel("Sigma Value")
-        
-        with BytesIO() as buf:
-            plt.savefig(buf, format='png')
-            buf.seek(0)
-            image = Image.open(buf).copy()
-            
-        plt.close()
-        return image
+        from ._offline_draw import plot_series
+        return plot_series([tensor], ["Sigma"], [color])
 
     def sigmas_preview(self, sigmas, print_as_list, line_color):
         
@@ -737,45 +723,8 @@ class SigmasSchedulePreview(SaveImage):
 
     @staticmethod
     def tensor_to_graph_image(tensors, labels, colors, plot_min, plot_max, input_params):
-        plt.figure(figsize=(6.4, 6.4), dpi=320) 
-        ax = plt.gca()
-        ax.set_facecolor("black") 
-        ax.patch.set_alpha(1.0)  
-
-        for _ in range(50):
-            for tensor, color in zip(tensors, colors):
-                plt.plot(tensor.numpy(), color=color, alpha=0.1)
-
-        plt.axhline(y=1.0, color='gray', linestyle='dotted', linewidth=1.5)
-
-        plt.xlabel("Step", color="white", weight="bold", antialiased=False)
-        plt.ylabel("Value", color="white", weight="bold", antialiased=False)
-        ax.tick_params(colors="white") 
-
-        if plot_max > 0:
-            plt.ylim(plot_min, plot_max)
-
-        input_text = (
-            f"noise_mode:  {input_params['noise_mode']}  |  "
-            f"eta:         {input_params['eta']}  |  "
-            f"s_noise:     {input_params['s_noise']}  |  "
-            f"denoise:     {input_params['denoise']}  |  "
-            f"denoise_alt: {input_params['denoise_alt']}  |  "
-            f"scheduler:   {input_params['scheduler']}"
-        )
-        plt.text(0.5, 1.05, input_text, ha='center', va='center', color='white', fontsize=8, transform=ax.transAxes)
-
-        from matplotlib.lines import Line2D
-        legend_handles = [Line2D([0], [0], color=color, lw=2, label=label) for label, color in zip(labels, colors)]
-        plt.legend(handles=legend_handles, facecolor="black", edgecolor="white", labelcolor="white", framealpha=1.0)
-
-        with BytesIO() as buf:
-            plt.savefig(buf, format='png', facecolor="black")
-            buf.seek(0)
-            image = Image.open(buf).copy()
-        plt.close()
-        return image
-
+        from ._offline_draw import plot_series
+        return plot_series(tensors, labels, colors, plot_min, plot_max, input_params)
 
     def plot_schedule(self, model, noise_mode, eta, s_noise, denoise, denoise_alt, scheduler, steps, plot_min, plot_max, sigmas=None):
         sigma_vals               = []

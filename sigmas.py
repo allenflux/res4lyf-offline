@@ -883,10 +883,8 @@ class sigmas_math1:
         t_x = _om.guarded_full((t_len,), x)
         t_y = _om.guarded_full((t_len,), y)
         t_z = _om.guarded_full((t_len,), z)
-        eval_namespace = {"__builtins__": None, "round": builtins.round, "np": np, "a": t_a, "b": t_b, "c": t_c, "x": t_x, "y": t_y, "z": t_z, "s": t_s, "torch": torch}
-        eval_namespace.update(np.__dict__)
-        
-        s_out_1 = eval(f1, eval_namespace)
+        from ._safe_formula import eval_sigma_formula
+        s_out_1 = eval_sigma_formula(f1, a=t_a, b=t_b, c=t_c, x=t_x, y=t_y, z=t_z, s=t_s)
         
         if rescale == True:
             s_out_1 = ((s_out_1 - min(s_out_1)) * (max1 - min1)) / (max(s_out_1) - min(s_out_1)) + min1     
@@ -952,12 +950,10 @@ class sigmas_math3:
         t_x = _om.guarded_full((t_len,), x)
         t_y = _om.guarded_full((t_len,), y)
         t_z = _om.guarded_full((t_len,), z)
-        eval_namespace = {"__builtins__": None, "np": np, "a": t_a, "b": t_b, "c": t_c, "x": t_x, "y": t_y, "z": t_z, "s": t_s, "torch": torch}
-        eval_namespace.update(np.__dict__)
-        
-        s_out_1 = eval(f1, eval_namespace)
-        s_out_2 = eval(f2, eval_namespace)
-        s_out_3 = eval(f3, eval_namespace)
+        from ._safe_formula import eval_sigma_formula
+        s_out_1 = eval_sigma_formula(f1, a=t_a, b=t_b, c=t_c, x=t_x, y=t_y, z=t_z, s=t_s)
+        s_out_2 = eval_sigma_formula(f2, a=t_a, b=t_b, c=t_c, x=t_x, y=t_y, z=t_z, s=t_s)
+        s_out_3 = eval_sigma_formula(f3, a=t_a, b=t_b, c=t_c, x=t_x, y=t_y, z=t_z, s=t_s)
         
         if rescale1 == True:
             s_out_1 = ((s_out_1 - min(s_out_1)) * (max1 - min1)) / (max(s_out_1) - min(s_out_1)) + min1

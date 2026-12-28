@@ -475,3 +475,9 @@ __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS", "WEB_DIRECTORY"]
 
 
 
+
+# Preserve the provider installed by ComfyUI when this ID is already occupied.
+from nodes import NODE_CLASS_MAPPINGS as _installed
+if "ConditioningMultiply" in _installed:
+    NODE_CLASS_MAPPINGS["RES4LYFConditioningMultiply"] = NODE_CLASS_MAPPINGS.pop("ConditioningMultiply")
+    NODE_DISPLAY_NAME_MAPPINGS["RES4LYFConditioningMultiply"] = NODE_DISPLAY_NAME_MAPPINGS.pop("ConditioningMultiply", "Conditioning Multiply") + " (RES4LYF)"
