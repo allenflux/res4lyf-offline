@@ -260,8 +260,8 @@ def sample_rk_beta(
     EO             = ExtraOptions(extra_options)
     model_device   = model.inner_model.inner_model.device #x.device
     work_device    = 'cpu' if EO("work_device_cpu") else model_device
-    default_dtype  = clamp_dtype(EO("default_dtype", torch.float64), work_device)
-    work_dtype     = clamp_dtype(EO("work_dtype",    torch.float32), work_device)
+    default_dtype  = clamp_dtype(EO("default_dtype", torch.float64), work_device, model_device)
+    work_dtype     = clamp_dtype(EO("work_dtype",    torch.float32), work_device, model_device)
 
     REPORT_VRAM    = EO("report_vram") and torch.cuda.is_available()
     if REPORT_VRAM:

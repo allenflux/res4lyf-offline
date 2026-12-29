@@ -32,7 +32,7 @@ from torch import Tensor, nn
 from typing import Optional, Callable, Tuple, Dict, Any, Union, TYPE_CHECKING, TypeVar
 
 from .res4lyf import RESplain
-from .helper  import get_res4lyf_scheduler_list
+from .helper  import get_res4lyf_scheduler_list, clamp_dtype
 
 
 def rescale_linear(input, input_min, input_max, output_min, output_max):
@@ -1336,7 +1336,7 @@ class ClownScheduler:
                                             )
         else:
             default_device = comfy.model_management.get_torch_device()
-            default_dtype  = torch.float32 if default_device.type == "mps" else torch.float64
+            default_dtype  = clamp_dtype(torch.float64, default_device)
 
             if scheduler_end_step == -1:
                 scheduler_total_steps = total_steps - scheduler_start_step
@@ -1381,7 +1381,7 @@ class ClownScheduler:
                                 ) -> Tuple[Tensor]:
 
         default_device = comfy.model_management.get_torch_device()
-        default_dtype  = torch.float32 if default_device.type == "mps" else torch.float64
+        default_dtype  = clamp_dtype(torch.float64, default_device)
 
         return (None,)
 

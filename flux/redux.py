@@ -7,6 +7,17 @@ from ..helper import get_torch_device, clamp_dtype
 
 ops = comfy.ops.manual_cast
 
+
+def _wct_eigh(centered, device):
+    # ComfyUI can keep intermediate features on CPU while running eigh on MPS.
+    dtype = clamp_dtype(torch.float64, centered.device, device)
+    features = centered.to(dtype)
+    cov = (features.T @ features) / (features.size(0) - 1)
+    cov.diagonal().add_(1e-5)
+    values, vectors = torch.linalg.eigh(cov.to(device))
+    return values.to(cov), vectors.to(cov)
+
+
 class ReReduxImageEncoder(torch.nn.Module):
     def __init__(
         self,
@@ -40,9 +51,10 @@ class ReReduxImageEncoder(torch.nn.Module):
         dense_embed256 = F.interpolate(dense_embed_sq.transpose(-3,-1), size=(t_cond_sqrt,t_cond_sqrt), mode="bicubic")
         dense_embed256 = dense_embed256.flatten(-2,-1).transpose(-2,-1)
         
+        device = get_torch_device()
         dtype = self.style_dtype if hasattr(self, "style_dtype") and self.style_dtype is not None else dense_embed.dtype
+        dtype = clamp_dtype(dtype, self.redux_down.weight.device, device)
         pinv_dtype = torch.float32 if dtype != torch.float64 else dtype
-        pinv_dtype = clamp_dtype(pinv_dtype, get_torch_device())
         
         W = self.redux_down.weight.data.to(dtype)   # shape [2560, 64]
         b = self.redux_down.bias.data.to(dtype)     # shape [2560]
@@ -50,7 +62,7 @@ class ReReduxImageEncoder(torch.nn.Module):
         cond_256 = cond[0][0].clone()
         
         if not hasattr(self, "W_pinv"):
-            self.W_pinv = torch.linalg.pinv(W.to(pinv_dtype).to(get_torch_device())).to(W)
+            self.W_pinv = torch.linalg.pinv(W.to(pinv_dtype).to(device)).to(W)
         
         #cond_256_embed = (cond_256 - b) @ torch.linalg.pinv(W.to(pinv_dtype)).T.to(dtype)
         cond_embed256 = (cond_256 - b.to(cond_256)) @ self.W_pinv.T.to(cond_256)
@@ -75,12 +87,7 @@ class ReReduxImageEncoder(torch.nn.Module):
                 self.mu_s    = f_s.mean(dim=0, keepdim=True)
                 f_s_centered = f_s - self.mu_s
                 
-                cov_dtype = clamp_dtype(torch.float64, f_s_centered.device)
-                cov = (f_s_centered.T.to(cov_dtype) @ f_s_centered.to(cov_dtype)) / (f_s_centered.size(0) - 1)
-
-                S_eig, U_eig = torch.linalg.eigh((cov + 1e-5 * torch.eye(cov.size(0), dtype=cov.dtype, device=cov.device)).to(get_torch_device()))
-                S_eig = S_eig.to(cov)
-                U_eig = U_eig.to(cov)
+                S_eig, U_eig = _wct_eigh(f_s_centered, device)
                 
                 S_eig_sqrt    = S_eig.clamp(min=0).sqrt() # eigenvalues -> singular values
                 
@@ -92,12 +99,7 @@ class ReReduxImageEncoder(torch.nn.Module):
                 mu_c         = f_c.mean(dim=0, keepdim=True)
                 f_c_centered = f_c - mu_c
                 
-                cov_dtype = clamp_dtype(torch.float64, f_c_centered.device)
-                cov = (f_c_centered.T.to(cov_dtype) @ f_c_centered.to(cov_dtype)) / (f_c_centered.size(0) - 1)
-
-                S_eig, U_eig  = torch.linalg.eigh((cov + 1e-5 * torch.eye(cov.size(0), dtype=cov.dtype, device=cov.device)).to(get_torch_device()))
-                S_eig = S_eig.to(cov)
-                U_eig = U_eig.to(cov)
+                S_eig, U_eig = _wct_eigh(f_c_centered, device)
                 
                 inv_sqrt_eig  = S_eig.clamp(min=0).rsqrt() 
                 

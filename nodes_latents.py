@@ -20,6 +20,7 @@ import comfy.samplers
 import comfy.sample
 import comfy.sampler_helpers
 import comfy.utils
+from comfy.nested_tensor import NestedTensor
     
 import itertools
 
@@ -29,7 +30,7 @@ import math
 from nodes import MAX_RESOLUTION
 #MAX_RESOLUTION=8192
 
-from .helper             import ExtraOptions, initialize_or_scale, extra_options_flag, get_extra_options_list, extract_cond_from_guider, get_torch_device
+from .helper             import ExtraOptions, initialize_or_scale, extra_options_flag, get_extra_options_list, extract_cond_from_guider, get_torch_device, clamp_dtype
 from .latents            import latent_meancenter_channels, latent_stdize_channels, get_edge_mask, apply_to_state_info_tensors
 from .beta.noise_classes import NOISE_GENERATOR_NAMES, NOISE_GENERATOR_CLASSES, prepare_noise
 
@@ -272,7 +273,8 @@ class latent_to_raw_x:
         latent_out = latent.copy()
         latent_out['state_info'] = latent.get('state_info', {}).copy()
         
-        latent_out['state_info']['raw_x'] = latent['samples'].to(torch.float64)
+        samples = latent['samples']
+        latent_out['state_info']['raw_x'] = samples.to(clamp_dtype(torch.float64, samples.device))
         return (latent_out,)
 
 
@@ -341,7 +343,6 @@ class LTXVCropGuides_state_info:
 
     def crop(self, latent, positive=None, negative=None):
         from comfy_extras.nodes_lt import get_keyframe_idxs
-        from comfy.nested_tensor import NestedTensor
         import node_helpers
 
         guider = latent.get('guider')
@@ -724,7 +725,11 @@ class latent_to_cuda:
         if full_latent:
             if not isinstance(latent, dict):
                 raise TypeError("full_latent=True requires a latent dictionary.")
-            latent_out = self._move_structure(latent, device)
+            # Chained sampler handles reference the model and own its device placement.
+            latent_out = {
+                key: value if key in ("guider", "sampler") else self._move_structure(value, device)
+                for key, value in latent.items()
+            }
         else:
             latent_out = self._move_samples_only(latent, device)
 
@@ -743,7 +748,9 @@ class latent_to_cuda:
 
     def _move_structure(self, value, device):
         if torch.is_tensor(value):
-            return value.to(device)
+            return value.to(clamp_dtype(value.dtype, device)).to(device)
+        if isinstance(value, NestedTensor):
+            return NestedTensor(self._move_structure(t, device) for t in value.unbind())
         if isinstance(value, dict):
             return {k: self._move_structure(v, device) for k, v in value.items()}
         if isinstance(value, list):
@@ -757,10 +764,10 @@ class latent_to_cuda:
             if "samples" not in latent:
                 raise KeyError("Latent dictionary missing 'samples' key.")
             latent_out = latent.copy()
-            latent_out["samples"] = latent["samples"].to(device)
+            latent_out["samples"] = self._move_structure(latent["samples"], device)
             return latent_out
-        if torch.is_tensor(latent):
-            return latent.to(device)
+        if torch.is_tensor(latent) or isinstance(latent, NestedTensor):
+            return self._move_structure(latent, device)
         raise TypeError("Latent must be a dict with 'samples' or a tensor when full_latent=False.")
 
 

@@ -42,6 +42,7 @@ class RK_Method_Beta:
 
         self.work_device                 = work_device
         self.model_device                = model_device if model_device is not None else get_torch_device()
+        dtype = clamp_dtype(dtype, work_device, self.model_device)
         self.dtype                       : torch.dtype = dtype
 
         self.model                       = model
@@ -89,7 +90,7 @@ class RK_Method_Beta:
 
         # ComfyUI casts the latent to the model's compute dtype before the network runs, so precision
         # above work_dtype never reaches the model — it only widens ComfyUI's cond/CFG temporaries.
-        self.work_dtype                  : torch.dtype              = clamp_dtype(self.EO("work_dtype", torch.float32), work_device)
+        self.work_dtype                  : torch.dtype              = clamp_dtype(self.EO("work_dtype", torch.float32), work_device, self.model_device)
 
         self.LINEAR_ANCHOR_X_0           : float                    = noise_anchor
         

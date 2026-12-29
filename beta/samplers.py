@@ -17,6 +17,7 @@ import torch.nn.functional as F
 from torch import Tensor
 
 from typing import Optional, Callable, Tuple, Dict, Any, Union
+from inspect import signature
 import copy
 import gc
 
@@ -80,6 +81,21 @@ def has_custom_cfg_handling(guider):
     if hasattr(guider, 'cfg1') and hasattr(guider, 'cfg2'):
         return True
     return False
+
+
+def _set_guider_conds(guider, positive, negative):
+    # Core can load its extra nodes by file path, so class identity varies by loader.
+    # Match the bound BasicGuider and DualCFGGuider APIs and keep the dual middle prompt.
+    try:
+        parameters = tuple(signature(guider.set_conds).parameters)
+    except (TypeError, ValueError):
+        parameters = ()
+    if parameters == ("positive",):
+        guider.set_conds(positive)
+    elif parameters == ("positive", "middle", "negative"):
+        guider.set_conds(positive, extract_cond_from_guider(guider, "middle"), negative)
+    else:
+        guider.set_conds(positive, negative)
 
 
 def generate_init_noise(x, seed, noise_type_init, noise_stdev, noise_mean, noise_normalize,
@@ -653,7 +669,7 @@ class SharkSampler:
                     sampler.extra_options['RegContext'] = pos_cond[0][1]['RegContext']
                     sampler.extra_options['RegParam']   = pos_cond[0][1]['RegParam']
 
-                    if isinstance(model.model.model_config, (comfy.supported_models.SDXL, comfy.supported_models.SD15)):
+                    if isinstance(work_model.model.model_config, (comfy.supported_models.SDXL, comfy.supported_models.SD15)):
                         latent_up_dummy = _om.guarded_interpolate(latent_image_batch['samples'].to(torch.float16), size=(latent_image_batch['samples'].shape[-2] * 2, latent_image_batch['samples'].shape[-1] * 2), mode="nearest")
                         sampler.extra_options['AttnMask'].set_latent(latent_up_dummy)
                         sampler.extra_options['AttnMask'].generate()
@@ -664,13 +680,13 @@ class SharkSampler:
                         sampler.extra_options['AttnMask'].generate()
                         sampler.extra_options['AttnMask'].mask_down = sampler.extra_options['AttnMask'].attn_mask.mask
 
-                        if isinstance(model.model.model_config, comfy.supported_models.SD15):
+                        if isinstance(work_model.model.model_config, comfy.supported_models.SD15):
                             latent_down_dummy = _om.guarded_interpolate(latent_image_batch['samples'].to(torch.float16), size=(latent_image_batch['samples'].shape[-2] // 4, latent_image_batch['samples'].shape[-1] // 4), mode="nearest")
                             sampler.extra_options['AttnMask'].set_latent(latent_down_dummy)
                             sampler.extra_options['AttnMask'].generate()
                             sampler.extra_options['AttnMask'].mask_down2 = sampler.extra_options['AttnMask'].attn_mask.mask
 
-                    if isinstance(model.model.model_config, comfy.supported_models.Stable_Cascade_C):
+                    if isinstance(work_model.model.model_config, comfy.supported_models.Stable_Cascade_C):
                         latent_up_dummy = _om.guarded_interpolate(latent_image_batch['samples'].to(torch.float16), size=(latent_image_batch['samples'].shape[-2] * 2, latent_image_batch['samples'].shape[-1] * 2), mode="nearest")
                         sampler.extra_options['AttnMask'].set_latent(latent_up_dummy)
                         sampler.extra_options['AttnMask'].context_lens = [context_len + 8 for context_len in sampler.extra_options['AttnMask'].context_lens]
@@ -688,7 +704,7 @@ class SharkSampler:
                     sampler.extra_options['RegContext_neg'] = neg_cond[0][1]['RegContext']
                     sampler.extra_options['RegParam_neg']   = neg_cond[0][1]['RegParam']
 
-                    if isinstance(model.model.model_config, (comfy.supported_models.SDXL, comfy.supported_models.SD15)):
+                    if isinstance(work_model.model.model_config, (comfy.supported_models.SDXL, comfy.supported_models.SD15)):
                         latent_up_dummy = _om.guarded_interpolate(latent_image_batch['samples'].to(torch.float16), size=(latent_image_batch['samples'].shape[-2] * 2, latent_image_batch['samples'].shape[-1] * 2), mode="nearest")
                         sampler.extra_options['AttnMask_neg'].set_latent(latent_up_dummy)
                         sampler.extra_options['AttnMask_neg'].generate()
@@ -699,13 +715,13 @@ class SharkSampler:
                         sampler.extra_options['AttnMask_neg'].generate()
                         sampler.extra_options['AttnMask_neg'].mask_down = sampler.extra_options['AttnMask_neg'].attn_mask.mask
 
-                        if isinstance(model.model.model_config, comfy.supported_models.SD15):
+                        if isinstance(work_model.model.model_config, comfy.supported_models.SD15):
                             latent_down_dummy = _om.guarded_interpolate(latent_image_batch['samples'].to(torch.float16), size=(latent_image_batch['samples'].shape[-2] // 4, latent_image_batch['samples'].shape[-1] // 4), mode="nearest")
                             sampler.extra_options['AttnMask_neg'].set_latent(latent_down_dummy)
                             sampler.extra_options['AttnMask_neg'].generate()
                             sampler.extra_options['AttnMask_neg'].mask_down2 = sampler.extra_options['AttnMask_neg'].attn_mask.mask
 
-                    if isinstance(model.model.model_config, comfy.supported_models.Stable_Cascade_C):
+                    if isinstance(work_model.model.model_config, comfy.supported_models.Stable_Cascade_C):
                         latent_up_dummy = _om.guarded_interpolate(latent_image_batch['samples'].to(torch.float16), size=(latent_image_batch['samples'].shape[-2] * 2, latent_image_batch['samples'].shape[-1] * 2), mode="nearest")
                         sampler.extra_options['AttnMask_neg'].set_latent(latent_up_dummy)
                         sampler.extra_options['AttnMask_neg'].context_lens = [context_len + 8 for context_len in sampler.extra_options['AttnMask_neg'].context_lens]
@@ -733,8 +749,8 @@ class SharkSampler:
                     guider.set_cfgs(xt=cfg)
                 guider.set_conds(positive=pos_cond, negative=neg_cond)
             elif type(guider) == SharkGuider:
-                guider.cfgs['xt'] = cfg
-                guider.cfg = cfg
+                # The shallow guider copy still shares its per-stream CFG with sibling branches.
+                guider.set_cfgs(**{**guider.cfgs, 'xt': cfg})
                 guider.set_conds(positive=pos_cond, negative=neg_cond)
                 RESplain(f"Shark: Applied CFG ({cfg}) to SharkGuider", debug=True)
             else:
@@ -742,13 +758,13 @@ class SharkSampler:
                     # Guider has its own CFG handling - set_cfg would succeed but be ignored
                     RESplain(f"Shark: Guider ({guider.__class__.__name__}) has custom CFG - using guider's internal settings", debug=True)
                     try:
-                        guider.set_conds(pos_cond, neg_cond)
+                        _set_guider_conds(guider, pos_cond, neg_cond)
                     except:
                         pass
                 else:
                     try:
                         guider.set_cfg(cfg)
-                        guider.set_conds(pos_cond, neg_cond)
+                        _set_guider_conds(guider, pos_cond, neg_cond)
                         RESplain(f"Shark: Applied CFG ({cfg}) to guider", debug=True)
                     except:
                         RESplain(f"SharkWarning: guider.set_cfg failed - guider will use its original CFG settings (node CFG {cfg} ignored)")
@@ -1023,7 +1039,12 @@ class SharkSampler:
                 state_info_out['noise_initial'] = noise_initial
 
             out['state_info'] = state_info_out
-            out_denoised['state_info'] = {k: v for k, v in state_info_out.items() if k != 'raw_x'}
+            # Only a raw continuation needs the original inpaint image/noise. A denoised
+            # continuation starts from its own samples while retaining the schedule and history.
+            out_denoised['state_info'] = {
+                k: v for k, v in state_info_out.items()
+                if k not in {'raw_x', 'image_initial', 'noise_initial'}
+            }
 
             return (out, out_denoised, None)
 

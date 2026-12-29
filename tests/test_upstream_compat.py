@@ -10,9 +10,18 @@ from unittest.mock import Mock, patch
 
 import torch
 
+if __package__:
+    from .test_chain_state import ChainStateTests
+    from .test_latent_move import LatentMoveTests
+    from .test_style_devices import StyleDeviceTests
+else:
+    from test_chain_state import ChainStateTests
+    from test_latent_move import LatentMoveTests
+    from test_style_devices import StyleDeviceTests
+
 
 @unittest.skipUnless(find_spec("comfy"), "requires the ComfyUI runtime")
-class UpstreamCompatibility(unittest.TestCase):
+class UpstreamCompatibility(ChainStateTests, LatentMoveTests, StyleDeviceTests, unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         from comfy.cli_args import args
@@ -79,6 +88,38 @@ class UpstreamCompatibility(unittest.TestCase):
             actual = options["noise_scaling_" + key]
             self.assertEqual(actual.device.type, "cpu")
             torch.testing.assert_close(actual[:3], torch.tensor(expected, dtype=torch.float64))
+
+    def test_rk_cpu_work_buffers_respect_the_model_device(self):
+        rk = self.module("beta.rk_method_beta").RK_Method_Beta
+        sampling = SimpleNamespace(sigma_min=torch.tensor(0.), sigma_max=torch.tensor(1.))
+        model = SimpleNamespace(model=SimpleNamespace(model_sampling=sampling))
+        for device, expected in (("mps", torch.float32), ("cpu", torch.float64)):
+            actual = rk(model, "euler", False, 0., model_device=device, work_device="cpu",
+                        extra_options="work_dtype=float64")
+            self.assertEqual((actual.sigma_min.dtype, actual.work_dtype), (expected, expected))
+
+    def test_directml_scheduler_uses_supported_dtype(self):
+        import comfy.model_management as mm
+        with patch.object(mm, "get_torch_device", return_value=torch.device("meta")), \
+                patch.object(mm, "is_directml_enabled", return_value=True, create=True):
+            values, = self.registry["ClownScheduler"]().main(
+                model=object(), scheduler="constant", total_steps=4, scheduler_end_step=4, pad_end_value=0.)
+        self.assertEqual(values.dtype, torch.float32)
+
+    def test_layer_patch_respects_destination_precision(self):
+        import comfy.model_management as mm
+        loader = self.module("loaders")
+        layer = torch.nn.Linear(2, 2, device="meta")
+        model = SimpleNamespace(model=SimpleNamespace(
+            diffusion_model=SimpleNamespace(x_embedder=SimpleNamespace(proj=layer))))
+        embedder = {"x_embedder.proj.weight": torch.eye(2), "x_embedder.proj.bias": torch.zeros(2)}
+        with patch.object(loader, "get_torch_device", return_value=torch.device("meta")), \
+                patch.object(mm, "is_directml_enabled", return_value=True, create=True), \
+                patch.object(loader.folder_paths, "get_full_path_or_raise", return_value="fixture"), \
+                patch.object(loader.comfy.utils, "load_torch_file", side_effect=[embedder, {}, {}]):
+            loader.LayerPatcher().main(model, "embedder", "gates", "last")
+        proj = model.model.diffusion_model.x_embedder.proj
+        self.assertEqual((proj.weight.dtype, proj.bias.dtype), (torch.float32, torch.float32))
 
     def test_scheduler_uses_selected_device(self):
         scheduler = self.registry["ClownScheduler"]()

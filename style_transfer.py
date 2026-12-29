@@ -1231,7 +1231,7 @@ class Stylizer:
         x[...,-wr:,:] = x_outer[...,-wr:,:]
         return x
 
-    def __call__(self, x, attr):
+    def __call__(self, x, attr, spatial_size=None):
         if x.shape[0] == 1 and not self.KONTEXT:
             return x
         
@@ -1312,9 +1312,15 @@ class Stylizer:
                 #    x = torch.lerp(x, method(x.clone(), idx=i+1), weight)
                 
                 if mask is not None:
-                    x[0:1,...,img_slice,:] = torch.lerp(x01[...,img_slice,:], x[0:1,...,img_slice,:], mask.view(1, -1, 1))  
+                    # UNet spatial features have no text tokens and change resolution by block.
+                    if spatial_size is not None:
+                        img_slice = slice(None)
+                        if mask.numel() != x.shape[-2]:
+                            mask = F.interpolate(mask.view(1, 1, self.h_len, self.w_len), size=spatial_size)
+                    blend_mask = mask.view(1, -1, 1).to(x)
+                    x[0:1,...,img_slice,:] = torch.lerp(x01[...,img_slice,:], x[0:1,...,img_slice,:], blend_mask)
                     if ktx_slice is not None:
-                        x[0:1,...,ktx_slice,:] = torch.lerp(x01[...,ktx_slice,:], x[0:1,...,ktx_slice,:], mask.view(1, -1, 1))  
+                        x[0:1,...,ktx_slice,:] = torch.lerp(x01[...,ktx_slice,:], x[0:1,...,ktx_slice,:], blend_mask)
                     #x[0:1,:self.img_len] = torch.lerp(x01[:,:self.img_len], x[0:1,:self.img_len], mask.view(1, -1, 1))
         
         #if x_ndim == 3:
@@ -1667,8 +1673,8 @@ class StyleMMDiT_TXT_Block(StyleMMDiT_SubBlock):   # txt only
 
 
 class StyleMMDiT_BaseBlock:
-    def __init__(self, mode="passthrough"):
-
+    def __init__(self, mode="passthrough", device=None):
+        self.device = device if device is not None else get_torch_device()
         self.img = StyleMMDiT_IMG_Block(mode)
         self.txt = StyleMMDiT_TXT_Block(mode)
         
@@ -1697,8 +1703,8 @@ class StyleMMDiT_BaseBlock:
             self.img.ATTN.mask = self.attn_mask      
 
 class StyleMMDiT_DoubleBlock(StyleMMDiT_BaseBlock):
-    def __init__(self, mode="passthrough"):
-        super().__init__(mode)
+    def __init__(self, mode="passthrough", device=None):
+        super().__init__(mode, device=device)
         self.txt = StyleMMDiT_TXT_Block(mode)
     
     def set_len(self, h_len, w_len, img_slice, txt_slice, HEADS):
@@ -1706,8 +1712,7 @@ class StyleMMDiT_DoubleBlock(StyleMMDiT_BaseBlock):
         self.txt.set_len(-1, -1, img_slice, txt_slice, HEADS)
 
 class StyleMMDiT_SingleBlock(StyleMMDiT_BaseBlock):
-    def __init__(self, mode="passthrough"):
-        super().__init__(mode)
+    pass
 
 
 
@@ -1748,6 +1753,10 @@ class StyleUNet_Attn(Stylizer):
         self.k_proj = [0.0]
         self.v_proj = [0.0]
         self.out    = [0.0]
+
+    def __call__(self, x, attr):
+        size = getattr(self, "spatial_size", (self.h_len, self.w_len))
+        return super().__call__(x, attr, spatial_size=size)
 
 class StyleUNet_FF(Stylizer):
     def __init__(self, mode):
@@ -1793,6 +1802,12 @@ class StyleUNet_SpatialTransformer(Stylizer):
         self.spatial_transformer = [0.0]
         self.spatial_proj_out    = [0.0]
         self.spatial_res         = [0.0]
+
+    def __call__(self, x, attr):
+        if attr == "spatial_norm_in":
+            # Capture the actual grid before ReSpatialTransformer flattens it.
+            self.TFMR.ATTN1.spatial_size = x.shape[-2:]
+        return super().__call__(x, attr)
         
     def set_len(self, h_len, w_len, img_slice, txt_slice, HEADS):
         super().set_len(h_len, w_len, img_slice, txt_slice, HEADS)
@@ -1818,8 +1833,8 @@ class StyleUNet_ResBlock(Stylizer):
 
 
 class StyleUNet_BaseBlock(Stylizer):
-    def __init__(self, mode="passthrough"):
-
+    def __init__(self, mode="passthrough", device=None):
+        super().__init__(device=device)
         self.resample_block = StyleUNet_Resample(mode)
         self.res_block      = StyleUNet_ResBlock(mode)
         self.spatial_block  = StyleUNet_SpatialTransformer(mode)
@@ -1862,21 +1877,21 @@ class StyleUNet_BaseBlock(Stylizer):
             
     def __call__(self, x, attr):
         B, C, H, W = x.shape
+        if any(mask is not None for mask in self.mask):
+            x = super().__call__(x.movedim(1, -1).reshape(B, H*W, C), attr, spatial_size=(H, W))
+            return x.reshape(B, H, W, C).movedim(-1, 1)
         x = super().__call__(x.reshape(B, H*W, C), attr)
         return x.reshape(B,C,H,W)
         
 
 class StyleUNet_InputBlock(StyleUNet_BaseBlock):
-    def __init__(self, mode="passthrough"):
-        super().__init__(mode)    
+    pass
 
 class StyleUNet_MiddleBlock(StyleUNet_BaseBlock):
-    def __init__(self, mode="passthrough"):
-        super().__init__(mode)
+    pass
 
 class StyleUNet_OutputBlock(StyleUNet_BaseBlock):
-    def __init__(self, mode="passthrough"):
-        super().__init__(mode)
+    pass
 
 
 
@@ -1987,7 +2002,7 @@ class Style_Model(Stylizer):
                 #    x = torch.lerp(x, method(x.clone(), idx=i), weight)
                 
                 if mask is not None:
-                    x[0:1] = torch.lerp(x01, x[0:1], mask.view(1, -1, 1))
+                    x[0:1] = torch.lerp(x01, x[0:1], mask.view(1, -1, 1).to(x))
         
         #if x_ndim == 3:
         #    return x.view(B,HW,C)
@@ -2150,8 +2165,8 @@ class StyleMMDiT_Model(Style_Model):
 
     def __init__(self, dtype=torch.float64, device=None):
         super().__init__(dtype, device)
-        self.double_blocks = [StyleMMDiT_DoubleBlock() for _ in range(100)]
-        self.single_blocks = [StyleMMDiT_SingleBlock() for _ in range(100)]
+        self.double_blocks = [StyleMMDiT_DoubleBlock(device=self.device) for _ in range(100)]
+        self.single_blocks = [StyleMMDiT_SingleBlock(device=self.device) for _ in range(100)]
 
     def set_len(self, h_len, w_len, img_slice, txt_slice, HEADS):
         super().set_len(h_len, w_len, img_slice, txt_slice, HEADS)
@@ -2165,9 +2180,9 @@ class StyleUNet_Model(Style_Model):
 
     def __init__(self, dtype=torch.float64, device=None):
         super().__init__(dtype, device)
-        self.input_blocks  = [StyleUNet_InputBlock()  for _ in range(100)]
-        self.middle_blocks = [StyleUNet_MiddleBlock() for _ in range(100)]
-        self.output_blocks = [StyleUNet_OutputBlock() for _ in range(100)]
+        self.input_blocks  = [StyleUNet_InputBlock(device=self.device)  for _ in range(100)]
+        self.middle_blocks = [StyleUNet_MiddleBlock(device=self.device) for _ in range(100)]
+        self.output_blocks = [StyleUNet_OutputBlock(device=self.device) for _ in range(100)]
 
     def set_len(self, h_len, w_len, img_slice, txt_slice, HEADS):
         super().set_len(h_len, w_len, img_slice, txt_slice, HEADS)

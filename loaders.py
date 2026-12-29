@@ -9,7 +9,7 @@ import comfy.sd
 import comfy.clip_vision
 import comfy.supported_models
 
-from .helper import get_torch_device
+from .helper import get_torch_device, clamp_dtype
 from comfy.utils import load_torch_file
 
 # Documentation: Self-documenting code
@@ -404,7 +404,8 @@ class LayerPatcher:
     
     def main(self, model, embedder, gates, last_layer, retrojector=None, dtype="float64"):
         
-        dtype = getattr(torch, dtype)
+        device = get_torch_device()
+        dtype = clamp_dtype(getattr(torch, dtype), device)
         
         embedder    = comfy.utils.load_torch_file(folder_paths.get_full_path_or_raise("diffusion_models", embedder))
         last_layer  = comfy.utils.load_torch_file(folder_paths.get_full_path_or_raise("diffusion_models", last_layer))
@@ -421,8 +422,8 @@ class LayerPatcher:
                 device=m.x_embedder.proj.weight.data.device,
                 dtype=dtype
                 )
-            m.x_embedder.proj.weight.data = embedder['x_embedder.proj.weight'].to(dtype).to(get_torch_device())
-            m.x_embedder.proj.bias.data   = embedder['x_embedder.proj.bias'].to(dtype).to(get_torch_device())
+            m.x_embedder.proj.weight.data = embedder['x_embedder.proj.weight'].to(device=device, dtype=dtype)
+            m.x_embedder.proj.bias.data   = embedder['x_embedder.proj.bias'].to(device=device, dtype=dtype)
         
         if gates:
             for key, tensor in gates.items():
@@ -430,10 +431,10 @@ class LayerPatcher:
                 set_nested_attr(model=m, key=key, value=tensor, dtype=dtype)
         
         if last_layer:
-            m.final_layer.linear.weight.data = last_layer['final_layer.linear.weight'].to(dtype).to(get_torch_device())
-            m.final_layer.linear.bias.data   = last_layer['final_layer.linear.bias'].to(dtype).to(get_torch_device())
-            m.final_layer.adaLN_modulation[1].weight.data = last_layer['final_layer.adaLN_modulation.1.weight'].to(dtype).to(get_torch_device())
-            m.final_layer.adaLN_modulation[1].bias.data = last_layer['final_layer.adaLN_modulation.1.bias'].to(dtype).to(get_torch_device())
+            m.final_layer.linear.weight.data = last_layer['final_layer.linear.weight'].to(device=device, dtype=dtype)
+            m.final_layer.linear.bias.data   = last_layer['final_layer.linear.bias'].to(device=device, dtype=dtype)
+            m.final_layer.adaLN_modulation[1].weight.data = last_layer['final_layer.adaLN_modulation.1.weight'].to(device=device, dtype=dtype)
+            m.final_layer.adaLN_modulation[1].bias.data = last_layer['final_layer.adaLN_modulation.1.bias'].to(device=device, dtype=dtype)
 
         #if retrojector:
         #    m.Retrojector = Retrojector(model.model.diffusion_model.img_in, pinv_dtype=style_dtype, dtype=style_dtype)
@@ -454,7 +455,8 @@ def set_nested_attr(model, key, value, dtype):
             attr = attr[int(p)]
         else:
             attr = getattr(attr, p)
-    getattr(attr, parts[-1]).data.copy_(value.to(getattr(attr, parts[-1]).device, dtype=dtype))
+    target = getattr(attr, parts[-1])
+    target.data.copy_(value.to(target.device, dtype=clamp_dtype(dtype, target.device)))
 
 
 
